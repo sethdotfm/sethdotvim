@@ -1,0 +1,551 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T19:47:43+00:00",
+  "title": "Design System: sethdotvim",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "oklch(0.958 0.004 125)",
+        "tonalRamp": [
+          "oklch(0.15 0.002 125)",
+          "oklch(0.25 0.002 125)",
+          "oklch(0.35 0.003 125)",
+          "oklch(0.45 0.003 125)",
+          "oklch(0.6 0.004 125)",
+          "oklch(0.75 0.003 125)",
+          "oklch(0.87 0.002 125)",
+          "oklch(0.95 0.002 125)"
+        ]
+      },
+      "night-paper": {
+        "role": "neutral",
+        "displayName": "Paper (dark scheme)",
+        "canonical": "oklch(0.185 0.006 155)",
+        "tonalRamp": [
+          "oklch(0.15 0.002 125)",
+          "oklch(0.25 0.002 125)",
+          "oklch(0.35 0.003 125)",
+          "oklch(0.45 0.003 125)",
+          "oklch(0.6 0.004 125)",
+          "oklch(0.75 0.003 125)",
+          "oklch(0.87 0.002 125)",
+          "oklch(0.95 0.002 125)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(0.235 0.008 155)",
+        "tonalRamp": [
+          "oklch(0.15 0.004 155)",
+          "oklch(0.25 0.005 155)",
+          "oklch(0.35 0.006 155)",
+          "oklch(0.45 0.007 155)",
+          "oklch(0.6 0.007 155)",
+          "oklch(0.75 0.006 155)",
+          "oklch(0.87 0.005 155)",
+          "oklch(0.95 0.004 155)"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Ink (dark scheme)",
+        "canonical": "oklch(0.93 0.004 125)",
+        "tonalRamp": [
+          "oklch(0.15 0.004 155)",
+          "oklch(0.25 0.005 155)",
+          "oklch(0.35 0.006 155)",
+          "oklch(0.45 0.007 155)",
+          "oklch(0.6 0.007 155)",
+          "oklch(0.75 0.006 155)",
+          "oklch(0.87 0.005 155)",
+          "oklch(0.95 0.004 155)"
+        ]
+      },
+      "forest": {
+        "role": "primary",
+        "displayName": "Forest",
+        "canonical": "oklch(0.385 0.062 155)",
+        "tonalRamp": [
+          "oklch(0.15 0.03 155)",
+          "oklch(0.25 0.038 155)",
+          "oklch(0.35 0.046 155)",
+          "oklch(0.45 0.054 155)",
+          "oklch(0.6 0.058 155)",
+          "oklch(0.75 0.046 155)",
+          "oklch(0.87 0.037 155)",
+          "oklch(0.95 0.03 155)"
+        ]
+      },
+      "night-forest": {
+        "role": "primary",
+        "displayName": "Forest (dark scheme)",
+        "canonical": "oklch(0.76 0.075 155)",
+        "tonalRamp": [
+          "oklch(0.15 0.03 155)",
+          "oklch(0.25 0.038 155)",
+          "oklch(0.35 0.046 155)",
+          "oklch(0.45 0.054 155)",
+          "oklch(0.6 0.058 155)",
+          "oklch(0.75 0.046 155)",
+          "oklch(0.87 0.037 155)",
+          "oklch(0.95 0.03 155)"
+        ]
+      },
+      "stone": {
+        "role": "neutral",
+        "displayName": "Stone",
+        "canonical": "oklch(0.5 0.012 150)",
+        "tonalRamp": [
+          "oklch(0.15 0.006 150)",
+          "oklch(0.25 0.007 150)",
+          "oklch(0.35 0.009 150)",
+          "oklch(0.45 0.01 150)",
+          "oklch(0.6 0.011 150)",
+          "oklch(0.75 0.009 150)",
+          "oklch(0.87 0.007 150)",
+          "oklch(0.95 0.006 150)"
+        ]
+      },
+      "night-stone": {
+        "role": "neutral",
+        "displayName": "Stone (dark scheme)",
+        "canonical": "oklch(0.7 0.01 150)",
+        "tonalRamp": [
+          "oklch(0.15 0.006 150)",
+          "oklch(0.25 0.007 150)",
+          "oklch(0.35 0.009 150)",
+          "oklch(0.45 0.01 150)",
+          "oklch(0.6 0.011 150)",
+          "oklch(0.75 0.009 150)",
+          "oklch(0.87 0.007 150)",
+          "oklch(0.95 0.006 150)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "oklch(0.86 0.006 140)",
+        "tonalRamp": [
+          "oklch(0.15 0.003 140)",
+          "oklch(0.25 0.004 140)",
+          "oklch(0.35 0.004 140)",
+          "oklch(0.45 0.005 140)",
+          "oklch(0.6 0.006 140)",
+          "oklch(0.75 0.004 140)",
+          "oklch(0.87 0.004 140)",
+          "oklch(0.95 0.003 140)"
+        ]
+      },
+      "night-rule": {
+        "role": "neutral",
+        "displayName": "Rule (dark scheme)",
+        "canonical": "oklch(0.33 0.008 150)",
+        "tonalRamp": [
+          "oklch(0.15 0.003 140)",
+          "oklch(0.25 0.004 140)",
+          "oklch(0.35 0.004 140)",
+          "oklch(0.45 0.005 140)",
+          "oklch(0.6 0.006 140)",
+          "oklch(0.75 0.004 140)",
+          "oklch(0.87 0.004 140)",
+          "oklch(0.95 0.003 140)"
+        ]
+      },
+      "alert": {
+        "role": "signal",
+        "displayName": "Alert (wrong tool)",
+        "canonical": "oklch(0.52 0.15 30)",
+        "tonalRamp": [
+          "oklch(0.15 0.074 30)",
+          "oklch(0.25 0.093 30)",
+          "oklch(0.35 0.112 30)",
+          "oklch(0.45 0.131 30)",
+          "oklch(0.6 0.14 30)",
+          "oklch(0.75 0.112 30)",
+          "oklch(0.87 0.089 30)",
+          "oklch(0.95 0.074 30)"
+        ]
+      },
+      "night-alert": {
+        "role": "signal",
+        "displayName": "Alert (wrong tool) (dark scheme)",
+        "canonical": "oklch(0.75 0.13 30)",
+        "tonalRamp": [
+          "oklch(0.15 0.074 30)",
+          "oklch(0.25 0.093 30)",
+          "oklch(0.35 0.112 30)",
+          "oklch(0.45 0.131 30)",
+          "oklch(0.6 0.14 30)",
+          "oklch(0.75 0.112 30)",
+          "oklch(0.87 0.089 30)",
+          "oklch(0.95 0.074 30)"
+        ]
+      },
+      "caution": {
+        "role": "signal",
+        "displayName": "Caution (over par)",
+        "canonical": "oklch(0.6 0.13 75)",
+        "tonalRamp": [
+          "oklch(0.15 0.064 75)",
+          "oklch(0.25 0.08 75)",
+          "oklch(0.35 0.097 75)",
+          "oklch(0.45 0.113 75)",
+          "oklch(0.6 0.122 75)",
+          "oklch(0.75 0.097 75)",
+          "oklch(0.87 0.077 75)",
+          "oklch(0.95 0.064 75)"
+        ]
+      },
+      "night-caution": {
+        "role": "signal",
+        "displayName": "Caution (over par) (dark scheme)",
+        "canonical": "oklch(0.8 0.12 80)",
+        "tonalRamp": [
+          "oklch(0.15 0.064 75)",
+          "oklch(0.25 0.08 75)",
+          "oklch(0.35 0.097 75)",
+          "oklch(0.45 0.113 75)",
+          "oklch(0.6 0.122 75)",
+          "oklch(0.75 0.097 75)",
+          "oklch(0.87 0.077 75)",
+          "oklch(0.95 0.064 75)"
+        ]
+      },
+      "note": {
+        "role": "signal",
+        "displayName": "Note (spot to reach)",
+        "canonical": "oklch(0.75 0.12 240)",
+        "tonalRamp": [
+          "oklch(0.15 0.059 240)",
+          "oklch(0.25 0.074 240)",
+          "oklch(0.35 0.089 240)",
+          "oklch(0.45 0.105 240)",
+          "oklch(0.6 0.112 240)",
+          "oklch(0.75 0.089 240)",
+          "oklch(0.87 0.071 240)",
+          "oklch(0.95 0.059 240)"
+        ]
+      },
+      "night-note": {
+        "role": "signal",
+        "displayName": "Note (spot to reach) (dark scheme)",
+        "canonical": "oklch(0.62 0.11 240)",
+        "tonalRamp": [
+          "oklch(0.15 0.059 240)",
+          "oklch(0.25 0.074 240)",
+          "oklch(0.35 0.089 240)",
+          "oklch(0.45 0.105 240)",
+          "oklch(0.6 0.112 240)",
+          "oklch(0.75 0.089 240)",
+          "oklch(0.87 0.071 240)",
+          "oklch(0.95 0.059 240)"
+        ]
+      },
+      "drench": {
+        "role": "primary",
+        "displayName": "Drench",
+        "canonical": "oklch(0.385 0.062 155)",
+        "tonalRamp": [
+          "oklch(0.15 0.03 155)",
+          "oklch(0.25 0.038 155)",
+          "oklch(0.35 0.046 155)",
+          "oklch(0.45 0.054 155)",
+          "oklch(0.6 0.058 155)",
+          "oklch(0.75 0.046 155)",
+          "oklch(0.87 0.037 155)",
+          "oklch(0.95 0.03 155)"
+        ]
+      },
+      "night-drench": {
+        "role": "primary",
+        "displayName": "Drench (dark scheme)",
+        "canonical": "oklch(0.34 0.05 155)",
+        "tonalRamp": [
+          "oklch(0.15 0.03 155)",
+          "oklch(0.25 0.038 155)",
+          "oklch(0.35 0.046 155)",
+          "oklch(0.45 0.054 155)",
+          "oklch(0.6 0.058 155)",
+          "oklch(0.75 0.046 155)",
+          "oklch(0.87 0.037 155)",
+          "oklch(0.95 0.03 155)"
+        ]
+      },
+      "on-forest": {
+        "role": "neutral",
+        "displayName": "On-forest",
+        "canonical": "oklch(0.958 0.004 125)",
+        "tonalRamp": [
+          "oklch(0.15 0.002 125)",
+          "oklch(0.25 0.002 125)",
+          "oklch(0.35 0.003 125)",
+          "oklch(0.45 0.003 125)",
+          "oklch(0.6 0.004 125)",
+          "oklch(0.75 0.003 125)",
+          "oklch(0.87 0.002 125)",
+          "oklch(0.95 0.002 125)"
+        ]
+      },
+      "night-on-forest": {
+        "role": "neutral",
+        "displayName": "On-forest (dark scheme)",
+        "canonical": "oklch(0.95 0.006 125)",
+        "tonalRamp": [
+          "oklch(0.15 0.002 125)",
+          "oklch(0.25 0.002 125)",
+          "oklch(0.35 0.003 125)",
+          "oklch(0.45 0.003 125)",
+          "oklch(0.6 0.004 125)",
+          "oklch(0.75 0.003 125)",
+          "oklch(0.87 0.002 125)",
+          "oklch(0.95 0.002 125)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "tally": {
+        "displayName": "Tally",
+        "purpose": "The clear screen's oversized, floor-cropped key count; one per clear."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Italic serif headlines: Stage clear, Boss down, Best scores, Press any key."
+      },
+      "score": {
+        "displayName": "Score",
+        "purpose": "HUD figures (KEYS, PAR; TIME at 1.5rem)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "The current stage's name in the HUD."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "sethdotvim in the marquee."
+      },
+      "goal": {
+        "displayName": "Goal",
+        "purpose": "The one-line goal in the brief."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "UI text and stage rows."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Brief text, chips, buttons."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase tracked legends for data and sections, never above a headline."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "The CodeMirror editor."
+      },
+      "key": {
+        "displayName": "Key",
+        "purpose": "Key caps."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The one easing for every transition and keyframe."
+      },
+      {
+        "name": "drench",
+        "value": "420ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Clear screen's clip-path wipe up from the floor."
+      },
+      {
+        "name": "rise",
+        "value": "360ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Clear card lines and splits (staggered 60ms); score pages enter at 420ms."
+      },
+      {
+        "name": "stamp",
+        "value": "340ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "A star stamping in: scale 1.8 to 0.92 to 1 with a -12deg turn."
+      },
+      {
+        "name": "roll",
+        "value": "150ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "A count's digit rolling up; 90ms during the tally."
+      },
+      {
+        "name": "ring",
+        "value": "520ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Hairline ring opening from a reached target."
+      },
+      {
+        "name": "pane-fade",
+        "value": "420ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Rail and brief stepping back to 32% opacity during attract."
+      },
+      {
+        "name": "breathe",
+        "value": "2.4s ease-in-out infinite",
+        "purpose": "Press any key pulsing to 45% opacity."
+      },
+      {
+        "name": "rays",
+        "value": "24s linear infinite",
+        "purpose": "Chapter-boss rays turning behind the tally."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "All animation off; waits clamp to 40ms; final states show."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "max-width: 960px"
+      },
+      {
+        "name": "touch",
+        "value": "pointer: coarse"
+      }
+    ],
+    "colorSchemes": {
+      "light": "default :root",
+      "dark": "prefers-color-scheme: dark; night-* tokens"
+    }
+  },
+  "components": [
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Quiet pill for Retry and Show ghost.",
+      "html": "<button type=\"button\" class=\"ds-btn\">Retry</button> <button type=\"button\" class=\"ds-btn ds-quiet\">Clear progress</button>",
+      "css": ":host{--paper:oklch(0.958 0.004 125);--ink:oklch(0.235 0.008 155);--forest:oklch(0.385 0.062 155);--stone:oklch(0.5 0.012 150);--rule:oklch(0.86 0.006 140);--alert:oklch(0.52 0.15 30);--caution:oklch(0.6 0.13 75);--note:oklch(0.75 0.12 240);--drench:oklch(0.385 0.062 155);--on-forest:oklch(0.958 0.004 125);--serif:'Source Serif 4 Variable',Georgia,serif;--sans:'Hanken Grotesk Variable',Arial,system-ui,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;--ease-out:cubic-bezier(0.16,1,0.3,1)} .ds-btn{padding:.3rem .85rem;border:1px solid var(--rule);border-radius:999px;background:none;color:var(--ink);font:400 .8125rem/1.5 var(--sans);cursor:pointer} .ds-btn:hover{border-color:var(--ink)} .ds-btn:focus-visible{outline:1.5px solid var(--forest);outline-offset:2px} .ds-btn:active{background:color-mix(in oklch,var(--ink) 4%,transparent)} .ds-quiet{border-color:transparent;color:var(--stone)}"
+    },
+    {
+      "name": "Icon button",
+      "kind": "button",
+      "refersTo": "icon-button",
+      "description": "The marquee's sound toggle, an authored stroked speaker.",
+      "html": "<button type=\"button\" class=\"ds-icon-btn\" aria-pressed=\"false\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M3.5 7.5h3l4-3.5v12l-4-3.5h-3z\"/><path d=\"M13.5 7.2a4 4 0 0 1 0 5.6M15.6 5.1a7 7 0 0 1 0 9.8\"/></svg></button>",
+      "css": ":host{--paper:oklch(0.958 0.004 125);--ink:oklch(0.235 0.008 155);--forest:oklch(0.385 0.062 155);--stone:oklch(0.5 0.012 150);--rule:oklch(0.86 0.006 140);--alert:oklch(0.52 0.15 30);--caution:oklch(0.6 0.13 75);--note:oklch(0.75 0.12 240);--drench:oklch(0.385 0.062 155);--on-forest:oklch(0.958 0.004 125);--serif:'Source Serif 4 Variable',Georgia,serif;--sans:'Hanken Grotesk Variable',Arial,system-ui,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;--ease-out:cubic-bezier(0.16,1,0.3,1)} .ds-icon-btn{display:grid;place-items:center;width:2rem;height:2rem;padding:0;border:1px solid transparent;border-radius:50%;background:none;color:var(--stone);cursor:pointer} .ds-icon-btn:hover{color:var(--ink);border-color:var(--rule)} .ds-icon-btn:focus-visible{outline:1.5px solid var(--forest);outline-offset:2px} .ds-icon-btn:active{color:var(--forest)} .ds-icon-btn svg{width:1.15rem;height:1.15rem;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}"
+    },
+    {
+      "name": "Key cap",
+      "kind": "chip",
+      "refersTo": "key-cap",
+      "description": "Every key named in copy, hints and the ghost.",
+      "html": "<span class=\"ds-hint\"><kbd class=\"ds-kbd\">j</kbd> <kbd class=\"ds-kbd\">k</kbd> pick · <kbd class=\"ds-kbd\">↵</kbd> play · <kbd class=\"ds-kbd is-typed\">c</kbd><kbd class=\"ds-kbd\">i</kbd><kbd class=\"ds-kbd\">w</kbd></span>",
+      "css": ":host{--paper:oklch(0.958 0.004 125);--ink:oklch(0.235 0.008 155);--forest:oklch(0.385 0.062 155);--stone:oklch(0.5 0.012 150);--rule:oklch(0.86 0.006 140);--alert:oklch(0.52 0.15 30);--caution:oklch(0.6 0.13 75);--note:oklch(0.75 0.12 240);--drench:oklch(0.385 0.062 155);--on-forest:oklch(0.958 0.004 125);--serif:'Source Serif 4 Variable',Georgia,serif;--sans:'Hanken Grotesk Variable',Arial,system-ui,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;--ease-out:cubic-bezier(0.16,1,0.3,1)} .ds-hint{font:400 .75rem/1.5 var(--sans);color:var(--stone)} .ds-kbd{display:inline-block;min-width:1.4em;padding:0 .3em;border:1px solid var(--rule);border-radius:3px;font:400 .6875rem/1.5 var(--mono);text-align:center;color:var(--ink)} .ds-kbd.is-typed{border-color:var(--forest);background:color-mix(in oklch,var(--forest) 12%,transparent)}"
+    },
+    {
+      "name": "Tool chips",
+      "kind": "chip",
+      "refersTo": "tool-chip",
+      "description": "The right tool for the stage; forest once used.",
+      "html": "<ul class=\"ds-tools\"><li data-state=\"used\">ciw</li><li>f</li><li>.</li></ul>",
+      "css": ":host{--paper:oklch(0.958 0.004 125);--ink:oklch(0.235 0.008 155);--forest:oklch(0.385 0.062 155);--stone:oklch(0.5 0.012 150);--rule:oklch(0.86 0.006 140);--alert:oklch(0.52 0.15 30);--caution:oklch(0.6 0.13 75);--note:oklch(0.75 0.12 240);--drench:oklch(0.385 0.062 155);--on-forest:oklch(0.958 0.004 125);--serif:'Source Serif 4 Variable',Georgia,serif;--sans:'Hanken Grotesk Variable',Arial,system-ui,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;--ease-out:cubic-bezier(0.16,1,0.3,1)} .ds-tools{display:flex;flex-wrap:wrap;gap:.35rem;margin:0;padding:0;list-style:none;font:400 .8125rem/1.5 var(--sans);color:var(--ink)} .ds-tools li{padding:.05rem .5rem;border:1px solid var(--rule);border-radius:999px} .ds-tools li[data-state='used']{border-color:var(--forest);color:var(--forest)}"
+    },
+    {
+      "name": "Stage rail",
+      "kind": "nav",
+      "refersTo": "stage-row",
+      "description": "Chapter legend and stage rows: lit, current, done and locked.",
+      "html": "<ol class=\"ds-stages\"><li class=\"ds-chapter\"><span>Motions</span><span>5/9</span></li><li><button class=\"ds-stage\" data-state=\"done\"><span class=\"ds-num\">1.1</span><span class=\"ds-title\">Word hops</span><span><svg class=\"ds-star is-on\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M10 2.4l2.3 4.9 5.3.7-3.9 3.7 1 5.3L10 14.4 5.3 17l1-5.3L2.4 8l5.3-.7z\"/></svg><svg class=\"ds-star is-on\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M10 2.4l2.3 4.9 5.3.7-3.9 3.7 1 5.3L10 14.4 5.3 17l1-5.3L2.4 8l5.3-.7z\"/></svg><svg class=\"ds-star\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M10 2.4l2.3 4.9 5.3.7-3.9 3.7 1 5.3L10 14.4 5.3 17l1-5.3L2.4 8l5.3-.7z\"/></svg></span><span class=\"ds-best\">9</span></button></li><li><button class=\"ds-stage\" data-state=\"lit\" aria-current=\"true\"><span class=\"ds-num\">1.2</span><span class=\"ds-title\">Find on line</span><span></span><span class=\"ds-best\"></span></button></li><li><button class=\"ds-stage\" data-state=\"dark\" disabled><span class=\"ds-num\">1.3</span><span class=\"ds-title\">Counts</span><span></span><span class=\"ds-best\"><svg class=\"ds-lock\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><rect x=\"5\" y=\"9\" width=\"10\" height=\"7.5\" rx=\"1.5\"/><path d=\"M7.5 9V6.8a2.5 2.5 0 0 1 5 0V9\"/></svg></span></button></li></ol>",
+      "css": ":host{--paper:oklch(0.958 0.004 125);--ink:oklch(0.235 0.008 155);--forest:oklch(0.385 0.062 155);--stone:oklch(0.5 0.012 150);--rule:oklch(0.86 0.006 140);--alert:oklch(0.52 0.15 30);--caution:oklch(0.6 0.13 75);--note:oklch(0.75 0.12 240);--drench:oklch(0.385 0.062 155);--on-forest:oklch(0.958 0.004 125);--serif:'Source Serif 4 Variable',Georgia,serif;--sans:'Hanken Grotesk Variable',Arial,system-ui,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;--ease-out:cubic-bezier(0.16,1,0.3,1)} .ds-star{width:.9rem;height:.9rem;fill:none;stroke:color-mix(in oklch,var(--stone) 60%,transparent);stroke-width:1.2;stroke-linejoin:round} .ds-star.is-on{fill:var(--ink);stroke:var(--ink)} .ds-stages{width:17rem;margin:0;padding:0;list-style:none;background:var(--paper);color:var(--ink);font:400 .875rem/1.5 var(--sans)} .ds-chapter{display:flex;justify-content:space-between;padding:1.1rem 1.25rem .4rem;font-size:.6875rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--stone)} .ds-stage{position:relative;display:grid;grid-template-columns:2.6rem minmax(0,1fr) auto 1.75rem;align-items:center;gap:.5rem;width:100%;padding:.38rem 1.25rem;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer} .ds-stage:hover:not(:disabled){background:color-mix(in oklch,var(--ink) 4%,transparent)} .ds-stage:focus-visible{outline:1px solid var(--forest);outline-offset:-1px} .ds-stage:active:not(:disabled){background:color-mix(in oklch,var(--forest) 9%,transparent)} .ds-num,.ds-best{font-size:.75rem;font-variant-numeric:tabular-nums;color:var(--stone)} .ds-best{text-align:right} .ds-stage[data-state='done'] .ds-num{color:var(--forest)} .ds-stage[data-state='dark']{cursor:default;color:color-mix(in oklch,var(--stone) 55%,var(--paper))} .ds-stage[data-state='dark'] .ds-num{color:inherit} .ds-stage[data-state='lit']::before{content:'';position:absolute;left:.55rem;top:50%;width:.35rem;height:.35rem;border-radius:50%;background:var(--forest);translate:0 -50%} .ds-stage[aria-current='true']{background:color-mix(in oklch,var(--forest) 9%,transparent)} .ds-stage[aria-current='true'] .ds-title{font-weight:600} .ds-lock{width:.8rem;height:.8rem;fill:none;stroke:currentColor;stroke-width:1.3} .ds-stage .ds-star{width:.7rem;height:.7rem}"
+    },
+    {
+      "name": "HUD",
+      "kind": "custom",
+      "refersTo": "hud-figure",
+      "description": "Stage code and title over the editor, with KEYS over PAR in serif numerals.",
+      "html": "<div class=\"ds-hud\"><h2 class=\"ds-stage-h\"><span class=\"ds-code\">1.2</span> <span class=\"ds-t\">Find on line</span></h2><dl class=\"ds-score\"><div><dt>Keys</dt><dd>7</dd></div><div class=\"ds-par\"><dt>Par</dt><dd>6</dd></div><div class=\"ds-time\"><dt>Time</dt><dd>0:14</dd></div><div><dt>Stars</dt><dd class=\"ds-stars\"><svg class=\"ds-star is-on\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M10 2.4l2.3 4.9 5.3.7-3.9 3.7 1 5.3L10 14.4 5.3 17l1-5.3L2.4 8l5.3-.7z\"/></svg><svg class=\"ds-star is-on\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M10 2.4l2.3 4.9 5.3.7-3.9 3.7 1 5.3L10 14.4 5.3 17l1-5.3L2.4 8l5.3-.7z\"/></svg><svg class=\"ds-star\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M10 2.4l2.3 4.9 5.3.7-3.9 3.7 1 5.3L10 14.4 5.3 17l1-5.3L2.4 8l5.3-.7z\"/></svg></dd></div></dl></div>",
+      "css": ":host{--paper:oklch(0.958 0.004 125);--ink:oklch(0.235 0.008 155);--forest:oklch(0.385 0.062 155);--stone:oklch(0.5 0.012 150);--rule:oklch(0.86 0.006 140);--alert:oklch(0.52 0.15 30);--caution:oklch(0.6 0.13 75);--note:oklch(0.75 0.12 240);--drench:oklch(0.385 0.062 155);--on-forest:oklch(0.958 0.004 125);--serif:'Source Serif 4 Variable',Georgia,serif;--sans:'Hanken Grotesk Variable',Arial,system-ui,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;--ease-out:cubic-bezier(0.16,1,0.3,1)} .ds-star{width:.9rem;height:.9rem;fill:none;stroke:color-mix(in oklch,var(--stone) 60%,transparent);stroke-width:1.2;stroke-linejoin:round} .ds-star.is-on{fill:var(--ink);stroke:var(--ink)} .ds-hud{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;padding:1rem 1.5rem .9rem;border-bottom:1px solid var(--rule);background:var(--paper);color:var(--ink);font-family:var(--sans)} .ds-stage-h{display:flex;align-items:baseline;gap:.75rem;margin:0;font-weight:500} .ds-code{font-size:.875rem;font-variant-numeric:tabular-nums;color:var(--stone)} .ds-t{font-family:var(--serif);font-size:1.875rem;font-variation-settings:'opsz' 48;line-height:1.1} .ds-score{display:flex;align-items:flex-end;gap:1.75rem;margin:0} .ds-score>div{display:flex;flex-direction:column;align-items:flex-end} .ds-score dt{font-size:.6875rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--stone)} .ds-score dd{margin:0;font-family:var(--serif);font-size:2.25rem;font-variation-settings:'opsz' 60;font-variant-numeric:tabular-nums lining-nums;line-height:1} .ds-par dd,.ds-time dd{color:var(--stone)} .ds-time dd{font-size:1.5rem} .ds-stars{display:inline-flex;gap:.15em;padding-bottom:.3rem} .ds-stars .ds-star{width:1.05rem;height:1.05rem}"
+    },
+    {
+      "name": "Wrong-tool message",
+      "kind": "custom",
+      "refersTo": "wrong-tool-message",
+      "description": "A full alert tint, never a side stripe.",
+      "html": "<p class=\"ds-tool-msg\" role=\"status\">That was <kbd>x</kbd> five times. This stage wants <kbd>dw</kbd>.</p>",
+      "css": ":host{--paper:oklch(0.958 0.004 125);--ink:oklch(0.235 0.008 155);--forest:oklch(0.385 0.062 155);--stone:oklch(0.5 0.012 150);--rule:oklch(0.86 0.006 140);--alert:oklch(0.52 0.15 30);--caution:oklch(0.6 0.13 75);--note:oklch(0.75 0.12 240);--drench:oklch(0.385 0.062 155);--on-forest:oklch(0.958 0.004 125);--serif:'Source Serif 4 Variable',Georgia,serif;--sans:'Hanken Grotesk Variable',Arial,system-ui,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;--ease-out:cubic-bezier(0.16,1,0.3,1)} .ds-tool-msg{max-width:18rem;margin:0;padding:.5rem .65rem;border-radius:4px;background:color-mix(in oklch,var(--alert) 12%,transparent);color:var(--ink);font:400 .8125rem/1.5 var(--sans)} .ds-tool-msg kbd{font:400 .6875rem/1.5 var(--mono);padding:0 .3em;border:1px solid var(--rule);border-radius:3px}"
+    },
+    {
+      "name": "Targets",
+      "kind": "custom",
+      "description": "Brief target list: current in note, done in forest.",
+      "html": "<ol class=\"ds-targets\"><li data-state=\"done\">The word “lights”</li><li data-state=\"current\">The comma after 2019</li><li>The last period</li></ol>",
+      "css": ":host{--paper:oklch(0.958 0.004 125);--ink:oklch(0.235 0.008 155);--forest:oklch(0.385 0.062 155);--stone:oklch(0.5 0.012 150);--rule:oklch(0.86 0.006 140);--alert:oklch(0.52 0.15 30);--caution:oklch(0.6 0.13 75);--note:oklch(0.75 0.12 240);--drench:oklch(0.385 0.062 155);--on-forest:oklch(0.958 0.004 125);--serif:'Source Serif 4 Variable',Georgia,serif;--sans:'Hanken Grotesk Variable',Arial,system-ui,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;--ease-out:cubic-bezier(0.16,1,0.3,1)} .ds-targets{margin:0;padding:0;list-style:none;font:400 .8125rem/1.5 var(--sans)} .ds-targets li{position:relative;padding:.2rem 0 .2rem 1.25rem;color:var(--stone)} .ds-targets li::before{content:'';position:absolute;left:.15rem;top:.62rem;width:.45rem;height:.45rem;border:1px solid currentColor;border-radius:50%} .ds-targets li[data-state='current']{color:var(--ink)} .ds-targets li[data-state='current']::before{border-color:var(--note);background:var(--note)} .ds-targets li[data-state='done']{color:var(--ink);text-decoration:line-through color-mix(in oklch,var(--stone) 60%,transparent)} .ds-targets li[data-state='done']::before{border-color:var(--forest);background:var(--forest)}"
+    },
+    {
+      "name": "Stage clear",
+      "kind": "card",
+      "refersTo": "clear-screen",
+      "description": "Signature: forest drench, cropped oversized count, verdict card with stars and splits.",
+      "html": "<section class=\"ds-clear\"><p class=\"ds-big\">12</p><div class=\"ds-card\"><h2>Stage clear</h2><p class=\"ds-par\">12 keys, 2 under par 14</p><p class=\"ds-cstars\"><svg class=\"ds-star ds-c is-on\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M10 2.4l2.3 4.9 5.3.7-3.9 3.7 1 5.3L10 14.4 5.3 17l1-5.3L2.4 8l5.3-.7z\"/></svg><svg class=\"ds-star ds-c is-on\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M10 2.4l2.3 4.9 5.3.7-3.9 3.7 1 5.3L10 14.4 5.3 17l1-5.3L2.4 8l5.3-.7z\"/></svg><svg class=\"ds-star ds-c is-on\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M10 2.4l2.3 4.9 5.3.7-3.9 3.7 1 5.3L10 14.4 5.3 17l1-5.3L2.4 8l5.3-.7z\"/></svg></p><ol class=\"ds-splits\"><li><span>The word “lights”</span><span>2.1s</span></li><li><span>The comma</span><span>1.4s</span></li></ol></div></section>",
+      "css": ":host{--paper:oklch(0.958 0.004 125);--ink:oklch(0.235 0.008 155);--forest:oklch(0.385 0.062 155);--stone:oklch(0.5 0.012 150);--rule:oklch(0.86 0.006 140);--alert:oklch(0.52 0.15 30);--caution:oklch(0.6 0.13 75);--note:oklch(0.75 0.12 240);--drench:oklch(0.385 0.062 155);--on-forest:oklch(0.958 0.004 125);--serif:'Source Serif 4 Variable',Georgia,serif;--sans:'Hanken Grotesk Variable',Arial,system-ui,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;--ease-out:cubic-bezier(0.16,1,0.3,1)} .ds-clear{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(12rem,16rem);height:22rem;overflow:hidden;background:var(--drench);color:var(--on-forest);font-family:var(--sans)} .ds-clear p,.ds-clear h2,.ds-clear ol{margin:0} .ds-big{align-self:end;font-family:var(--serif);font-size:16rem;font-weight:300;font-variation-settings:'opsz' 60;font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.05em;line-height:.74;translate:0 .1em} .ds-card{display:flex;flex-direction:column;gap:.9rem;padding:1.5rem;border-left:1px solid color-mix(in oklch,var(--on-forest) 22%,transparent)} .ds-card h2{font:italic 500 2.25rem/1.05 var(--serif);font-variation-settings:'opsz' 60} .ds-par{font:400 1.25rem/1.4 var(--serif);font-variant-numeric:tabular-nums} .ds-cstars{display:inline-flex;gap:.5rem} .ds-star{width:2.1rem;height:2.1rem;fill:var(--on-forest);stroke:var(--on-forest);stroke-width:1.2;stroke-linejoin:round} .ds-splits{padding:0;list-style:none;font-size:.8125rem} .ds-splits li{display:flex;justify-content:space-between;gap:1rem;padding:.35rem 0;border-top:1px solid color-mix(in oklch,var(--on-forest) 25%,transparent)} .ds-splits li span:last-child{font-family:var(--serif);font-variant-numeric:tabular-nums}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Attract-Mode Cabinet",
+    "overview": "sethdotvim is an arcade cabinet that is already playing itself when you walk up: a demo stage types its own ghost in the real editor, a band asks for any key, and the high-score table cycles in between. It is dressed not in neon but in seth.fm's materials: paper or night-ink ground, ink type, hairline rules and one forest green. The cabinet's grammar (marquee, HUD, attract loop, tally, score pages) supplies the play; the sibling site's restraint keeps it chill and grown-up.\n\nSerif numerals carry everything that scores. Small tracked caps in Hanken Grotesk label things the way a cabinet's marquee legends do. Monospace lives only in the editor and on keys. State is light: the next stage is lit, locked stages sit dark, and forest appears only where something is live, lit, earned or in focus. One authored moment per clear, a forest drench with a cropped oversized count, is where the system gets loud; everywhere else it stays quiet.\n\nIt refuses the Vim-trainer category's two ruts: the green-on-black terminal costume and the lesson-and-progress-bar course. It is never cartoony and never homework.",
+    "keyCharacteristics": [
+      "Follows the system light or dark scheme, like the editor it is played beside.",
+      "Flat: hairline rules divide everything; no boxes, cards or shadows.",
+      "Serif numerals for scores, tracked small-caps labels for names, monospace only for code and keys.",
+      "Forest is scarce and means \"live\"; the three signals (note, caution, alert) mean target, over par and wrong tool.",
+      "Authored SVG strokes for every star and icon; synthesized, quiet sound for every key and score."
+    ],
+    "rules": [
+      {
+        "name": "The Live Forest Rule",
+        "body": "Forest marks only what is live, lit, earned or in focus. If a forest element would mean nothing when the game is idle, it is decoration and should be ink or stone.",
+        "section": "colors"
+      },
+      {
+        "name": "The Full Tint Rule",
+        "body": "A signal arrives as a full-width tint or an underline on the thing itself (12 to 38% `color-mix` into transparent), never as a colored side stripe or a badge.",
+        "section": "colors"
+      },
+      {
+        "name": "The Scoring Serif Rule",
+        "body": "Any number that scores (keys, par, time, splits, the tally) is Source Serif with tabular lining figures. Counts that change roll in by digit (a 150ms rise, 90ms in the tally), never jump-cut.",
+        "section": "typography"
+      },
+      {
+        "name": "The Legend, Not Kicker, Rule",
+        "body": "Tracked caps name a figure or a section; they never sit above a headline as an eyebrow. Headlines stand alone in italic serif.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Rule",
+        "body": "Regions are divided by 1px rules, never by boxes or shadows. If two areas need separating, add a rule or a tint, not a container.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep forest for live, lit, earned or focused things; reach for ink or stone first.",
+      "Do set every scoring number in Source Serif with tabular lining figures, and roll changing counts by digit.",
+      "Do divide regions with 1px rule hairlines and mark state with 4 to 9% ink or forest tints.",
+      "Do deliver signals as full tints or underlines on the thing itself: note for the spot to reach, caution for over par, alert for the wrong tool.",
+      "Do draw stars and icons as authored SVG strokes on a 20-unit viewBox with round joins.",
+      "Do use exponential ease-out (cubic-bezier(0.16, 1, 0.3, 1)) from visible defaults, and show final states under reduced motion.",
+      "Do keep every menu and action reachable from the keyboard, and name keys in key caps."
+    ],
+    "donts": [
+      "Don't dress it as a terminal (green on black) or a course (lessons, progress bars, homework copy).",
+      "Don't add shadows, cards or boxed panels; the system is flat.",
+      "Don't use colored side stripes for signals or states.",
+      "Don't put an eyebrow or kicker above a headline; tracked caps label data and sections only.",
+      "Don't use glyph or emoji icons, or icon-font packages.",
+      "Don't use monospace outside the editor, the diff, the key list and key caps.",
+      "Don't add a second authored moment to the clear, or any loud motion outside it."
+    ]
+  }
+}
