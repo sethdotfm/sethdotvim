@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="sethdotvim: clear Vim stages in a real editor, at or under par, with the right tool." />
+    <meta name="color-scheme" content="light dark" />
+    <title>sethdotvim</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="cab" data-scene="attract" data-pane="play">
+    <header class="marquee">
+      <h1 class="wordmark">seth<span>dot</span>vim</h1>
+      <p class="marquee-stage" id="marquee-stage"></p>
+      <div class="marquee-tools">
+        <button type="button" class="icon-btn" id="mute" aria-pressed="false" data-tip="Sound" data-keys="alt+M"></button>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Panes">
+      <button type="button" data-pane="rail">Stages</button>
+      <button type="button" data-pane="play" aria-current="true">Play</button>
+      <button type="button" data-pane="brief">Brief</button>
+    </nav>
+
+    <nav class="rail" aria-label="Stages">
+      <ol id="stages" class="stages"></ol>
+      <p class="rail-keys"><span><kbd>j</kbd> <kbd>k</kbd> pick · <kbd>↵</kbd> play</span><span><span data-keys="alt+J">alt+J</span> <span data-keys="alt+K">alt+K</span> while playing</span></p>
+    </nav>
+
+    <main class="screen" aria-label="Stage">
+      <div class="hud">
+        <h2 class="hud-stage"><span class="hud-num" id="hud-num"></span> <span class="hud-title" id="hud-title"></span></h2>
+        <dl class="hud-score">
+          <div class="hud-keys"><dt id="keys-label">Keys</dt><dd><span class="roll" id="hud-keys">0</span></dd></div>
+          <div class="hud-par"><dt id="par-label">Par</dt><dd id="hud-par">0</dd></div>
+          <div class="hud-time"><dt id="time-label">Time</dt><dd id="hud-time">0:00</dd></div>
+          <div class="hud-stars"><dt>Stars</dt><dd id="hud-stars" class="stars"></dd></div>
+        </dl>
+      </div>
+      <div class="cabinet">
+        <div id="source" class="editor"></div>
+        <div class="fx" id="fx" aria-hidden="true"></div>
+        <div class="attract" id="attract" aria-live="polite">
+          <p class="attract-demo" id="attract-demo"></p>
+          <p class="attract-press"><span class="for-keys">Press any key</span><span class="for-touch">Tap to start</span></p>
+        </div>
+        <section class="scores" id="scores" aria-label="Best scores" hidden>
+          <h2 class="scores-title">Best scores</h2>
+          <div class="scores-cols" id="scores-cols"></div>
+        </section>
+        <section class="clear" id="clear" aria-live="polite" hidden>
+          <p class="clear-keys" aria-label="Keys"><span class="roll" id="clear-keys">0</span></p>
+          <div class="clear-card">
+            <h2 class="clear-label" id="clear-label">Stage clear</h2>
+            <p class="clear-par" id="clear-par"></p>
+            <p class="clear-stars stars" id="clear-stars"></p>
+            <p class="clear-best" id="clear-best" hidden>New best</p>
+            <p class="clear-note" id="clear-note"></p>
+            <ol class="clear-splits" id="clear-splits"></ol>
+            <p class="clear-keys-hint"><kbd>↵</kbd> next stage · <kbd>r</kbd> retry · <kbd>j</kbd> <kbd>k</kbd> pick · <kbd>Esc</kbd> stay</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <aside class="brief" aria-label="Brief">
+      <section class="brief-goal">
+        <h3>Goal</h3>
+        <p id="goal" class="goal"></p>
+        <ol id="targets" class="targets"></ol>
+      </section>
+      <section class="brief-tool" id="tool-panel">
+        <h3>The right tool</h3>
+        <ul id="tool-want" class="tool-want"></ul>
+        <p id="tool-avoid" class="tool-avoid"></p>
+        <p id="tool-msg" class="tool-msg" role="status"></p>
+      </section>
+      <section class="brief-diff" id="diff-panel" hidden>
+        <h3>Buffer → goal</h3>
+        <pre id="diff" class="diff"></pre>
+      </section>
+      <section class="brief-ghost" id="ghost-panel">
+        <h3>Ghost</h3>
+        <p class="hint">The shortest way known. Showing it costs a star this attempt.</p>
+        <p id="ghost" class="ghost" hidden></p>
+        <button type="button" class="btn" id="ghost-btn" data-tip="Show the ghost" data-keys="alt+G">Show ghost</button>
+      </section>
+      <section class="brief-keys">
+        <h3>Keys</h3>
+        <dl id="keys" class="keylist"></dl>
+      </section>
+      <p id="msg" class="msg" role="status"></p>
+      <footer class="brief-foot">
+        <button type="button" class="btn" id="retry" data-tip="Retry" data-keys="alt+R">Retry</button>
+        <button type="button" class="btn quiet" id="reset">Clear progress</button>
+      </footer>
+    </aside>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

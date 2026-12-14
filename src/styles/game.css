@@ -1,0 +1,1069 @@
+/* The cabinet: marquee across the top, stages on the left, HUD and editor in the middle, the brief on
+   the right. Hairlines, no boxes or shadows; forest only on live things. */
+
+body.cab {
+  --rail: 17rem;
+  --brief: 20rem;
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template:
+    'marquee marquee marquee' auto
+    'rail screen brief' minmax(0, 1fr) / var(--rail) minmax(0, 1fr) var(--brief);
+  overflow: hidden;
+  font-size: 0.875rem;
+}
+
+/* Small caps label: the cabinet's one voice for names of things. */
+.label,
+.hud dt,
+.brief h3,
+.chapter,
+.marquee-stage {
+  font-family: var(--sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+
+/* Marquee */
+.marquee {
+  grid-area: marquee;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.6rem 1.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+.wordmark {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.375rem;
+  font-weight: 600;
+  font-variation-settings: 'opsz' 60;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+.wordmark span {
+  color: var(--forest);
+}
+.marquee-stage {
+  margin: 0;
+  flex: 1;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: none;
+  color: var(--stone);
+  cursor: pointer;
+}
+.icon-btn:hover {
+  color: var(--ink);
+  border-color: var(--rule);
+}
+.icon-btn svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.tabs {
+  display: none;
+}
+
+/* Rail */
+.rail {
+  grid-area: rail;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid var(--rule);
+}
+.stages {
+  flex: 1;
+  margin: 0;
+  padding: 0.5rem 0 2rem;
+  overflow-y: auto;
+  list-style: none;
+}
+.chapter {
+  display: flex;
+  justify-content: space-between;
+  padding: 1.1rem 1.25rem 0.4rem;
+}
+.chapter-stars {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+.stages button {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr) auto 1.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.38rem 1.25rem;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.stages button:hover:not(:disabled) {
+  background: color-mix(in oklch, var(--ink) 4%, transparent);
+}
+.stage-num {
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--stone);
+}
+.stage-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.stage-best {
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--stone);
+  text-align: right;
+}
+.stages button[data-boss='true'] .stage-title {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.9375rem;
+}
+/* Locked stages sit in the dark; the next one to play is lit. */
+.stages button[data-state='dark'] {
+  cursor: default;
+  color: color-mix(in oklch, var(--stone) 55%, var(--paper));
+}
+.stages button[data-state='dark'] .stage-num {
+  color: inherit;
+}
+.lock {
+  width: 0.8rem;
+  height: 0.8rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  vertical-align: -0.1em;
+}
+.stages button[data-state='done'] .stage-num {
+  color: var(--forest);
+}
+.stages button[data-state='lit']::before {
+  content: '';
+  position: absolute;
+  left: 0.55rem;
+  top: 50%;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: var(--forest);
+  translate: 0 -50%;
+}
+.stages button[aria-current='true'] {
+  background: color-mix(in oklch, var(--forest) 9%, transparent);
+}
+.stages button[aria-current='true'] .stage-title {
+  font-weight: 600;
+}
+.stages button.is-picked {
+  outline: 1px solid var(--forest);
+  outline-offset: -1px;
+}
+.rail-keys {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0.75rem 1.25rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.75rem;
+  color: var(--stone);
+}
+kbd {
+  display: inline-block;
+  min-width: 1.4em;
+  padding: 0 0.3em;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--ink);
+}
+
+/* Stars: one authored stroke; earned ones fill. */
+.stars {
+  display: inline-flex;
+  gap: 0.15em;
+  align-items: center;
+}
+.star {
+  width: 0.9rem;
+  height: 0.9rem;
+  fill: none;
+  stroke: color-mix(in oklch, var(--stone) 60%, transparent);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+.star.is-on {
+  fill: var(--ink);
+  stroke: var(--ink);
+}
+.stage-stars .star {
+  width: 0.7rem;
+  height: 0.7rem;
+}
+.stage-stars:empty {
+  display: none;
+}
+
+/* Screen: HUD over the editor */
+.screen {
+  grid-area: screen;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+.hud {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1rem 1.5rem 0.9rem;
+  border-bottom: 1px solid var(--rule);
+}
+.hud-stage {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  min-width: 0;
+  margin: 0;
+  font-weight: 500;
+}
+.hud-num {
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--stone);
+}
+.hud-title {
+  font-family: var(--serif);
+  font-size: 1.875rem;
+  font-variation-settings: 'opsz' 48;
+  line-height: 1.1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body[data-boss='true'] .hud-title {
+  font-style: italic;
+}
+.hud-score {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.75rem;
+  margin: 0;
+}
+.hud-score > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.hud dd {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 2.25rem;
+  font-weight: 400;
+  font-variation-settings: 'opsz' 60;
+  font-variant-numeric: tabular-nums lining-nums;
+  line-height: 1;
+}
+.hud-par dd,
+.hud-time dd {
+  color: var(--stone);
+}
+.hud-time dd {
+  font-size: 1.5rem;
+}
+.hud-stars dd {
+  font-size: 1rem;
+  padding-bottom: 0.3rem;
+}
+.hud-stars .star {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+.hud-keys dd {
+  overflow: hidden;
+}
+.roll {
+  display: inline-block;
+}
+body[data-over='true'] .hud-keys dd {
+  color: var(--caution);
+}
+body[data-wrong='true'] .hud-keys dd {
+  text-decoration: underline 2px var(--alert);
+  text-underline-offset: 0.12em;
+}
+/* Attract: the cabinet screen owns the room; the rail and brief step back until a key starts play. */
+body[data-scene='attract'] :is(.rail, .brief) {
+  opacity: 0.32;
+}
+body[data-scene='attract'] :is(.brief-foot, .brief-ghost) {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rail,
+  .brief {
+    transition: opacity 420ms var(--ease-out);
+  }
+}
+
+.cabinet {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.editor {
+  position: absolute;
+  inset: 0;
+}
+.editor .cm-editor {
+  height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.9375rem;
+}
+.editor .cm-scroller {
+  font-family: var(--mono);
+  line-height: 1.65;
+}
+.editor .cm-content {
+  padding: 1.25rem 0 40vh;
+  caret-color: var(--forest);
+}
+.editor .cm-line {
+  padding: 0 1.5rem 0 1rem;
+}
+.editor .cm-editor .cm-cursor,
+.editor .cm-editor .cm-dropCursor {
+  border-left: 2px solid var(--forest);
+}
+.editor .cm-lineNumbers .cm-gutterElement {
+  min-width: 2.5ch;
+  padding: 0 0.6rem 0 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.editor .cm-lineNumbers .cm-activeLineGutter {
+  color: var(--ink);
+}
+.editor .cm-gutters {
+  background: var(--paper);
+  border-right: 1px solid var(--rule);
+  color: var(--stone);
+}
+.editor .cm-activeLine,
+.editor .cm-activeLineGutter {
+  background: color-mix(in oklch, var(--forest) 6%, transparent);
+}
+.editor .cm-focused {
+  outline: none;
+}
+.editor .cm-selectionBackground,
+.editor .cm-focused .cm-selectionBackground {
+  background: color-mix(in oklch, var(--forest) 22%, transparent) !important;
+}
+.editor .cm-fat-cursor {
+  background: var(--forest) !important;
+  color: var(--paper) !important;
+}
+.editor .cm-panels {
+  background: var(--paper);
+  color: var(--ink);
+  border-top: 1px solid var(--rule);
+}
+.editor .cm-vim-panel {
+  padding: 0.25rem 1rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--stone);
+}
+.editor .cm-vim-panel input {
+  color: var(--ink);
+}
+.editor .cm-snippetField {
+  background: color-mix(in oklch, var(--forest) 10%, transparent);
+  border-radius: 2px;
+}
+/* The spot to reach. */
+.editor .spot {
+  border-radius: 2px;
+  background: color-mix(in oklch, var(--note) 38%, transparent);
+  text-decoration: underline 2px var(--note);
+  text-underline-offset: 0.2em;
+}
+.editor .spot.gap {
+  display: inline-block;
+  width: 0.6ch;
+  height: 1.2em;
+  vertical-align: text-bottom;
+}
+
+/* A hairline ring opens from each target as it falls. */
+.fx {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ring {
+  position: absolute;
+  width: 3rem;
+  height: 3rem;
+  margin: -1.5rem 0 0 -1.5rem;
+  border: 1px solid var(--forest);
+  border-radius: 50%;
+  animation: ring 520ms var(--ease-out) forwards;
+}
+@keyframes ring {
+  from {
+    scale: 0.2;
+    opacity: 1;
+  }
+  to {
+    scale: 1.6;
+    opacity: 0;
+  }
+}
+
+/* Attract mode: the demo plays behind a band that asks for a key. */
+.attract {
+  position: absolute;
+  inset: auto 0 0;
+  display: none;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem 1.5rem;
+  border-top: 1px solid var(--rule);
+  background: var(--paper);
+  z-index: 300;
+}
+body[data-scene='attract'] .attract {
+  cursor: pointer;
+  display: flex;
+}
+.for-touch {
+  display: none;
+}
+@media (pointer: coarse) {
+  .for-keys {
+    display: none;
+  }
+  .for-touch {
+    display: inline;
+  }
+}
+.attract-demo {
+  margin: 0;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--stone);
+}
+.attract-press {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-style: italic;
+  font-variation-settings: 'opsz' 60;
+  line-height: 1.2;
+}
+body[data-scene='attract'] .cm-panels {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .attract-press {
+    animation: breathe 2.4s ease-in-out infinite;
+  }
+  .roll.tick {
+    animation: roll 150ms var(--ease-out);
+  }
+}
+@keyframes breathe {
+  50% {
+    opacity: 0.45;
+  }
+}
+@keyframes roll {
+  from {
+    translate: 0 45%;
+    opacity: 0.2;
+  }
+}
+
+/* The attract cycle's high-score page. */
+.scores {
+  position: absolute;
+  inset: 0;
+  z-index: 250;
+  padding: 1.5rem 1.75rem 5.5rem;
+  overflow: hidden;
+  background: var(--paper);
+}
+.scores[hidden] {
+  display: none;
+}
+.scores-title {
+  margin: 0 0 1rem;
+  font-family: var(--serif);
+  font-size: 2.25rem;
+  font-weight: 500;
+  font-style: italic;
+  font-variation-settings: 'opsz' 60;
+  line-height: 1.1;
+}
+.scores {
+  display: flex;
+  flex-direction: column;
+}
+/* One flowing table: chapters run on from column to column, as a cabinet's score pages do. */
+.scores-cols {
+  flex: 1;
+  min-height: 0;
+  columns: 13rem;
+  column-gap: 2rem;
+  column-fill: auto;
+}
+.scores h3 {
+  break-after: avoid;
+}
+.scores section + section h3 {
+  margin-top: 1rem;
+}
+.scores li {
+  break-inside: avoid;
+}
+.scores h3 {
+  margin: 0 0 0.35rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+.scores ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.scores li {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr) 2.6rem 2.6rem;
+  gap: 0.5rem;
+  align-items: baseline;
+  padding: 0.16rem 0;
+  border-top: 1px solid var(--rule);
+  font-size: 0.75rem;
+}
+.s-num {
+  font-variant-numeric: tabular-nums;
+  color: var(--stone);
+}
+.s-title {
+  min-width: 0;
+}
+.s-keys {
+  text-align: right;
+  font-family: var(--serif);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+.scores li[data-done='false'] :is(.s-title, .s-keys) {
+  color: var(--stone);
+}
+.s-stars .star {
+  width: 0.6rem;
+  height: 0.6rem;
+}
+/* The score page stands alone: no HUD band above it, no empty panels beside it. */
+body[data-scores='true'] .hud {
+  display: none;
+}
+body[data-scores='true'] :is(.rail, .brief) > * {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scores:not([hidden]) {
+    animation: rise 420ms var(--ease-out);
+  }
+}
+
+/* Stage clear: forest floods up from the floor; one oversized serif count, cropped by the field's
+   edge, owns the drench while the verdict, stars and splits stack beside it. */
+.clear {
+  position: absolute;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+  overflow: hidden;
+  background: var(--drench);
+  color: var(--on-forest);
+  clip-path: inset(0);
+}
+.clear[hidden] {
+  display: none;
+}
+.clear p,
+.clear h2,
+.clear ol {
+  margin: 0;
+}
+.clear-keys {
+  position: relative;
+  align-self: end;
+  margin-left: -0.04em !important;
+  font-family: var(--serif);
+  font-size: clamp(14rem, 78vh, 46rem);
+  font-weight: 300;
+  font-variation-settings: 'opsz' 60;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  white-space: nowrap;
+  /* Cropped by the floor, as a numeral on a poster runs off the sheet. */
+  translate: 0 0.14em;
+}
+.clear-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: clamp(1.5rem, 6vh, 3.5rem) clamp(1.5rem, 3vw, 2.5rem);
+  border-left: 1px solid color-mix(in oklch, var(--on-forest) 22%, transparent);
+}
+.clear-label {
+  font-family: var(--serif);
+  font-size: 2.25rem;
+  font-weight: 500;
+  font-style: italic;
+  font-variation-settings: 'opsz' 60;
+  line-height: 1.05;
+}
+.clear-par {
+  min-height: 1.5em;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+.clear-stars {
+  gap: 0.5rem;
+  min-height: 2.25rem;
+}
+.clear-stars .star {
+  width: 2.1rem;
+  height: 2.1rem;
+  stroke: color-mix(in oklch, var(--on-forest) 45%, transparent);
+}
+.clear-stars .star.is-on {
+  fill: var(--on-forest);
+  stroke: var(--on-forest);
+}
+.clear-best {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-style: italic;
+}
+.clear-best[hidden],
+.clear-note:empty {
+  display: none;
+}
+.clear-note {
+  font-size: 0.875rem;
+}
+.clear-splits {
+  padding: 0;
+  list-style: none;
+  font-size: 0.8125rem;
+}
+.clear-splits li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.35rem 0;
+  border-top: 1px solid color-mix(in oklch, var(--on-forest) 25%, transparent);
+}
+.clear-splits li span:last-child {
+  font-family: var(--serif);
+  font-variant-numeric: tabular-nums;
+}
+.clear-keys-hint {
+  margin-top: auto !important;
+  font-size: 0.75rem;
+  color: color-mix(in oklch, var(--on-forest) 78%, transparent);
+}
+.clear kbd {
+  border-color: color-mix(in oklch, var(--on-forest) 40%, transparent);
+  color: var(--on-forest);
+}
+/* A chapter's last boss: hairline rays turn slowly behind the count. */
+.clear[data-chapter='true']::before {
+  content: '';
+  position: absolute;
+  left: 30%;
+  top: 70%;
+  width: 260vmax;
+  height: 260vmax;
+  margin: -130vmax 0 0 -130vmax;
+  background: repeating-conic-gradient(from 0deg, color-mix(in oklch, var(--on-forest) 14%, transparent) 0deg 0.35deg, transparent 0.35deg 7.5deg);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .clear[data-step='drench'] {
+    animation: drench 420ms var(--ease-out);
+  }
+  .clear[data-step='drench'] > * {
+    opacity: 0;
+  }
+  .clear-par,
+  .clear-note,
+  .clear-splits,
+  .clear-best,
+  .clear-keys-hint {
+    animation: rise 360ms var(--ease-out) backwards;
+  }
+  .clear .roll.tick {
+    animation-duration: 90ms;
+  }
+  .clear-splits li {
+    animation: rise 360ms var(--ease-out) backwards;
+  }
+  .clear-splits li:nth-child(2) {
+    animation-delay: 60ms;
+  }
+  .clear-splits li:nth-child(3) {
+    animation-delay: 120ms;
+  }
+  .clear-splits li:nth-child(n + 4) {
+    animation-delay: 180ms;
+  }
+  .star.stamp {
+    animation: stamp 340ms var(--ease-out);
+  }
+  .clear[data-chapter='true']::before {
+    animation: rays 24s linear infinite;
+  }
+}
+@keyframes drench {
+  from {
+    clip-path: inset(100% 0 0);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
+}
+@keyframes stamp {
+  from {
+    scale: 1.8;
+    opacity: 0;
+    rotate: -12deg;
+  }
+  60% {
+    scale: 0.92;
+    opacity: 1;
+  }
+}
+@keyframes rays {
+  to {
+    rotate: 1turn;
+  }
+}
+
+/* Brief */
+.brief {
+  grid-area: brief;
+  min-height: 0;
+  overflow-y: auto;
+  border-left: 1px solid var(--rule);
+}
+.brief section {
+  padding: 1rem 1.25rem 1.1rem;
+  border-bottom: 1px solid var(--rule);
+}
+.brief section[hidden] {
+  display: none;
+}
+.brief h3 {
+  margin: 0 0 0.5rem;
+}
+.goal {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1rem;
+  line-height: 1.5;
+  font-variation-settings: 'opsz' 18;
+}
+.targets {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8125rem;
+}
+.targets li {
+  position: relative;
+  padding: 0.2rem 0 0.2rem 1.25rem;
+  color: var(--stone);
+}
+.targets li::before {
+  content: '';
+  position: absolute;
+  left: 0.15rem;
+  top: 0.62rem;
+  width: 0.45rem;
+  height: 0.45rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.targets li[data-state='current'] {
+  color: var(--ink);
+}
+.targets li[data-state='current']::before {
+  border-color: var(--note);
+  background: var(--note);
+}
+.targets li[data-state='done'] {
+  color: var(--ink);
+  text-decoration: line-through color-mix(in oklch, var(--stone) 60%, transparent);
+}
+.targets li[data-state='done']::before {
+  border-color: var(--forest);
+  background: var(--forest);
+}
+.tool-want {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tool-want li {
+  padding: 0.05rem 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+}
+.tool-want li[data-state='used'] {
+  border-color: var(--forest);
+  color: var(--forest);
+}
+.tool-avoid {
+  margin: 0.5rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--stone);
+}
+.tool-avoid:empty,
+.tool-msg:empty,
+.msg:empty {
+  display: none;
+}
+.tool-msg {
+  margin: 0.6rem 0 0;
+  padding: 0.5rem 0.65rem;
+  border-radius: 4px;
+  background: color-mix(in oklch, var(--alert) 12%, transparent);
+  font-size: 0.8125rem;
+}
+.diff {
+  margin: 0 -1.25rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.55;
+}
+.diff span {
+  display: block;
+  padding: 0 1.25rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.diff .add {
+  background: color-mix(in oklch, var(--forest) 14%, transparent);
+}
+.diff .del {
+  background: color-mix(in oklch, var(--alert) 14%, transparent);
+}
+.diff mark {
+  background: color-mix(in oklch, currentColor 14%, transparent);
+  color: inherit;
+  border-radius: 2px;
+}
+.diff .hunk,
+.diff .meta {
+  color: var(--stone);
+}
+.hint {
+  margin: 0 0 0.6rem;
+  font-size: 0.8125rem;
+  color: var(--stone);
+}
+.ghost {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0 0 0.6rem;
+}
+.ghost[hidden] {
+  display: none;
+}
+.ghost kbd.is-typed {
+  border-color: var(--forest);
+  background: color-mix(in oklch, var(--forest) 12%, transparent);
+}
+.keylist {
+  margin: 0;
+  font-size: 0.8125rem;
+}
+.keylist div {
+  display: grid;
+  grid-template-columns: minmax(5.5rem, auto) 1fr;
+  gap: 0.75rem;
+  padding: 0.18rem 0;
+}
+.keylist dt {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  white-space: pre;
+}
+.keylist dd {
+  margin: 0;
+  color: var(--stone);
+}
+.msg {
+  margin: 0;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.8125rem;
+}
+.msg[data-tone='caution'] {
+  background: color-mix(in oklch, var(--caution) 14%, transparent);
+}
+.brief-foot {
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem 1.25rem 2rem;
+}
+.btn {
+  padding: 0.3rem 0.85rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: none;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+.btn:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+.btn:disabled {
+  color: var(--stone);
+  cursor: default;
+}
+.btn.quiet {
+  border-color: transparent;
+  color: var(--stone);
+}
+
+/* Narrow windows: one pane at a time, picked by tabs. */
+@media (max-width: 960px) {
+  body.cab {
+    grid-template:
+      'marquee' auto
+      'tabs' auto
+      'pane' minmax(0, 1fr) / minmax(0, 1fr);
+  }
+  .tabs {
+    grid-area: tabs;
+    display: flex;
+    border-bottom: 1px solid var(--rule);
+  }
+  .tabs button {
+    flex: 1;
+    padding: 0.6rem;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: none;
+    cursor: pointer;
+  }
+  .tabs button[aria-current='true'] {
+    border-bottom-color: var(--forest);
+    font-weight: 600;
+  }
+  .rail,
+  .screen,
+  .brief {
+    grid-area: pane;
+    border: 0;
+  }
+  body:not([data-pane='rail']) .rail,
+  body:not([data-pane='play']) .screen,
+  body:not([data-pane='brief']) .brief {
+    display: none;
+  }
+  .hud {
+    flex-wrap: wrap;
+    padding: 0.75rem 1rem;
+    gap: 0.75rem;
+  }
+  .hud-score {
+    gap: 1.1rem;
+  }
+  .hud dd {
+    font-size: 1.75rem;
+  }
+  .hud-title {
+    font-size: 1.375rem;
+  }
+  .marquee-stage {
+    display: none;
+  }
+  .marquee {
+    justify-content: space-between;
+  }
+  .clear {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .clear-card {
+    grid-row: 1;
+    border-left: 0;
+  }
+  .clear-keys {
+    grid-row: 2;
+    font-size: clamp(9rem, 38vh, 18rem);
+  }
+  .attract-press {
+    font-size: 1.5rem;
+  }
+}
