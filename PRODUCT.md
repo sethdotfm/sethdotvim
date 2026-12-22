@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Vite and TypeScript, static output: plain files that can be hosted anywhere (GitHub Pages is the likely home, not set up yet). No server. CodeMirror 6 with `@replit/codemirror-vim` is the editor.
+Vite and TypeScript, static output: plain files that can be hosted anywhere (GitHub Pages serves it at https://sethdotfm.github.io/sethdotvim/). No server. CodeMirror 6 with `@replit/codemirror-vim` is the editor.
 
 ## Users
 

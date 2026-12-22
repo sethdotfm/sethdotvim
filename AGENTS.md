@@ -1,6 +1,6 @@
 # sethdotvim
 
-Vite + TypeScript, static output. `npm run dev` serves on 5173; `npm run build` type-checks and builds to `dist/`.
+Vite + TypeScript, static output. `npm run dev` serves on 5173; `npm run build` type-checks and builds to `dist/`. Each push to `main` deploys to https://sethdotfm.github.io/sethdotvim/ (`.github/workflows/deploy.yml`), so asset paths must stay relative.
 
 - The curriculum is `src/game/levels.ts`. A stage's `ghost` is its shortest known key sequence (Vim notation: `<Esc>`, `<CR>`, `<Tab>`, `<C-r>`) and sets par. Its `rule` (`src/game/rules.ts`) names the tools a clear must use (`want`) and the one that gives the lesson away (`avoid`). A wrong tool caps the stage at one star.
 - After changing a stage, replay every ghost in a browser and check that each finishes at par with three stars and no rule flag. `window.sethdotvim.verdict()` reports the attempt's `wrong` and `missing`.
