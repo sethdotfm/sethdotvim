@@ -140,6 +140,11 @@ body.cab {
   color: var(--stone);
   text-align: right;
 }
+/* A best under par is earned, so it takes the live colour. */
+.stages button[data-under='true'] .stage-best {
+  color: var(--forest);
+  font-weight: 600;
+}
 .stages button[data-boss='true'] .stage-title {
   font-family: var(--serif);
   font-style: italic;

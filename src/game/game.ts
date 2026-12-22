@@ -46,11 +46,11 @@ function load(): Saved {
   }
 }
 
-/** Three stars at or under par, two a little over, one for finishing; the ghost caps it at two and
-    the wrong tool at one. */
+/** Three stars at or under par, two a little over, one for finishing. The wrong tool costs one unless
+    the clear beats par; the ghost caps it at two. */
 export function starsFor(keys: number, par: number, ghost: boolean, wrong: boolean) {
-  if (wrong) return 1;
-  const s = keys <= par ? 3 : keys <= Math.max(par + 2, Math.ceil(par * 1.5)) ? 2 : 1;
+  const base = keys <= par ? 3 : keys <= Math.max(par + 2, Math.ceil(par * 1.5)) ? 2 : 1;
+  const s = wrong && keys >= par ? Math.max(base - 1, 1) : base;
   return ghost ? Math.min(s, 2) : s;
 }
 /** Past this many keys the attempt counts as failed and the ghost shows itself. */
@@ -300,7 +300,7 @@ export function initGame() {
       if (wrong) {
         run.wrong = wrong;
         sound.wrong();
-        toolSay(`That’s ${wrong}. It still clears, for one star. Retry (${altLabel('R')}) to do it the right way.`);
+        toolSay(`That’s ${wrong}. It costs a star unless you beat par. Retry (${altLabel('R')}) to do it the way this stage teaches.`);
       }
       if (!run.failed && n > failAt(par())) {
         run.failed = true;
@@ -524,6 +524,13 @@ export function initGame() {
     void tally({ n, s, best: better, chapterDone });
   }
 
+  function clearNote(n: number, p: number) {
+    if (run.ghost) return 'The ghost was showing: two stars at most.';
+    if (n < p) return run.wrong ? 'Not the way this stage teaches, but you beat the ghost.' : 'You beat the ghost.';
+    if (run.wrong) return `Wrong tool: ${run.wrong}. ${starsFor(n, p, false, false) > 1 ? 'It cost a star.' : ''}`.trim();
+    return n === p && level.under ? 'There’s a way to beat par here.' : '';
+  }
+
   // The stage-clear tally: a forest drench, the count rolling up against par, stars stamping in.
   async function tally(r: { n: number; s: number; best: boolean; chapterDone: boolean }) {
     const mine = ++epoch;
@@ -565,8 +572,7 @@ export function initGame() {
       await wait(320);
     }
     if (mine !== epoch) return;
-    if (run.wrong) els.clearNote.textContent = `Wrong tool: ${run.wrong}. One star until it’s done the right way.`;
-    else if (run.ghost) els.clearNote.textContent = 'The ghost was showing: two stars at most.';
+    els.clearNote.textContent = clearNote(r.n, p);
     let prev = 0;
     els.clearSplits.replaceChildren(
       ...run.splits.map((t, k) => {
@@ -674,6 +680,7 @@ export function initGame() {
       b.querySelector('.stage-title')!.textContent = l.title;
       b.querySelector('.stage-stars')!.innerHTML = best ? stars(best.stars) : '';
       b.querySelector('.stage-best')!.textContent = isDrill(l) ? (saved.drill ? `best ${saved.drill}` : '') : best ? String(best.keys) : '';
+      b.dataset.under = String(Boolean(best) && best.keys < ghostKeys(l.ghost).length);
       if (!open) b.querySelector('.stage-best')!.innerHTML = lock();
       b.addEventListener('click', () => play(l));
       li.append(b);

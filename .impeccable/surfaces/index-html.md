@@ -9,7 +9,7 @@ related_targets: []
 
 Mode: Experience. Audience: Seth, playing short rounds on a laptop between writing sessions in his Vim-only site editor; later anyone learning Vim. Job: clear stages with the right Vim tool at or under par. Proof: the editor is the real CodeMirror Vim setup from sethdotfm. Constraints: keyboard only; progress in localStorage; :w and :commit write nothing; sibling of seth.fm (Source Serif 4 and Hanken Grotesk, paper/ink/forest as the starting palette); chill, AAA-polished, never cartoony, never homework.
 
-Confirmed answers: wrong tool still passes but caps the stage at one star; sound on by default with a remembered mute key; feels wrong if it reads like a course or a cartoon.
+Confirmed answers: wrong tool still passes but costs a star, unless the clear beats par; sound on by default with a remembered mute key; feels wrong if it reads like a course or a cartoon.
 
 ## Direction contract
 
