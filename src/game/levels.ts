@@ -1,6 +1,5 @@
 // The curriculum: motions, then edits, then the keys of Seth's site editor, each chapter closing on
-// a boss stage. A stage's ghost is its shortest known key sequence and sets its par; its rule names the
-// tool it teaches. The passages are invented credit write-ups, not real credits.
+// a boss stage. A stage's ghost is the way it teaches and sets its par; its rule names the tool. The passages are invented credit write-ups, not real credits.
 import type { Rule } from './rules';
 
 /** What a target can see of the editor after each key. */
@@ -32,6 +31,8 @@ export interface Level {
   targets: Target[];
   /** Vim key notation: `<Esc>`, `<CR>`, `<Tab>`, `<C-r>`; any other character is one key. */
   ghost: string;
+  /** A known way to beat par. The clear card says one exists; players find it themselves. */
+  under?: string;
   /** Changes made after load, each its own undo step. */
   history?: [find: string, replace: string][];
   /** The right tool: what a clear must use and what gives the lesson away. */
@@ -139,6 +140,7 @@ export const LEVELS: Level[] = [
       cursor(at(P, 'river'), 'Start of “river”'),
     ],
     ghost: 'wweeeb',
+    under: 'ww3eb',
     rule: { want: [{ re: /w/, label: 'w' }, { re: /e/, label: 'e' }, { re: /b/, label: 'b' }], avoid: { re: /[hjkl]/, label: 'h j k l' } },
   },
   {
@@ -154,7 +156,7 @@ export const LEVELS: Level[] = [
     start: at(P, 'Rain'),
     targets: [cursor(at(P, 'back a day'), 'Start of “back”'), cursor(at(P, 'load-in', 1, 6), 'End of “load-in”')],
     ghost: '4WBE',
-    rule: { want: [{ re: /W/, label: 'W' }, { re: /B/, label: 'B' }, { re: /E/, label: 'E' }], avoid: { re: /[wbehl]/, label: 'little words' } },
+    rule: { want: [{ re: /W/, label: 'W' }, { re: /B|gE/, label: 'B' }, { re: /E/, label: 'E' }], avoid: { re: /[wbehl]/, label: 'little words' } },
   },
   {
     id: 'line-ends',
@@ -189,7 +191,7 @@ export const LEVELS: Level[] = [
     start: at(P, 'Rain'),
     targets: [cursor(at(P, 'See the'), 'The last line'), cursor(0, 'The first line')],
     ghost: 'Ggg',
-    rule: { want: [{ re: /G/, label: 'G' }, { re: /gg/, label: 'gg' }], avoid: { re: /[jk{}]|\d/, label: 'walking there' } },
+    rule: { want: [{ re: /G/, label: 'G' }, { re: /gg|1G/, label: 'gg' }], avoid: { re: /[jk{}]/, label: 'walking there' } },
   },
   {
     id: 'counts',
@@ -204,7 +206,8 @@ export const LEVELS: Level[] = [
     start: lc(P, 7),
     targets: [cursor(at(P, 'forty'), '“forty”, ten words on'), cursor(lc(P, 11, 47), 'Four lines below it')],
     ghost: '10w4j',
-    rule: { want: [{ re: /\dw/, label: 'a count before w' }, { re: /\dj/, label: 'a count before j' }], avoid: { re: /ww|jj/, label: 'repeating instead of counting' } },
+    under: '9W4j',
+    rule: { want: [{ re: /\d[wWeE]/, label: 'a count before w' }, { re: /\d(?:[j+]|<CR>)/, label: 'a count before j' }], avoid: { re: /ww|WW|jj/, label: 'repeating instead of counting' } },
   },
   {
     id: 'find',
@@ -253,7 +256,7 @@ export const LEVELS: Level[] = [
     start: lc(P, 7),
     targets: [cursor(lc(P, 12), 'The blank line after the rain'), cursor(lc(P, 16), 'The blank line after the list'), cursor(lc(P, 9), 'Back up to the first blank line')],
     ghost: '}}}{{',
-    rule: { want: [{ re: /}/, label: '}' }, { re: /{/, label: '{' }], avoid: { re: /[jk]|\d/, label: 'walking line by line' } },
+    rule: { want: [{ re: /}/, label: '}' }, { re: /{/, label: '{' }], avoid: { re: /[jkG]/, label: 'walking line by line' } },
   },
   {
     id: 'search',
@@ -285,7 +288,7 @@ export const LEVELS: Level[] = [
     start: at(P, 'rig in'),
     targets: [cursor(at(P, 'rig.'), 'The next “rig”'), cursor(at(P, 'rig in'), 'Back to this one')],
     ghost: '*#',
-    rule: { want: [{ re: /\*/, label: '*' }, { re: /#/, label: '#' }], avoid: { re: /[/?nN]/, label: 'typing the search' } },
+    rule: { want: [{ re: /\*/, label: '*' }, { re: /#/, label: '#' }], avoid: { re: /[/?]/, label: 'typing the search' } },
   },
   {
     id: 'marks',
@@ -305,6 +308,7 @@ export const LEVELS: Level[] = [
       cursor(at(P, 'crew'), 'Back on “crew”'),
     ],
     ghost: 'maG`a',
+    under: 'maG<C-o>',
     rule: { want: [{ re: /m_/, label: 'm' }, { re: /[`']_/, label: '` or \'' }], avoid: { re: /[hjklwbe{}]|\/|\?/, label: 'going back by hand' } },
   },
   {
@@ -343,6 +347,7 @@ export const LEVELS: Level[] = [
       cursor(lc(P, 12), 'The blank line after the rain'),
     ],
     ghost: '/side<CR>%gg3}',
+    under: '/sid<CR>%gg3}',
     rule: { avoid: { re: /[hjkl]/, label: 'h j k l' } },
   },
   {
@@ -374,6 +379,7 @@ export const LEVELS: Level[] = [
     start: at(P, '- Fixtures'),
     targets: [text(swaps(P, ['- Fixtures', '- Haze\n- Fixtures'], ['compact desk', 'compact desk\n- Cable']))],
     ghost: 'O- Haze<Esc>3jo- Cable<Esc>',
+    under: 'O- Haze<Esc>}O- Cable<Esc>',
     rule: { want: [{ re: /O/, label: 'O' }, { re: /o/, label: 'o' }], avoid: { re: /[AI$]/, label: 'A and Enter' } },
   },
   {
@@ -448,7 +454,8 @@ export const LEVELS: Level[] = [
     start: lc(P, 8),
     targets: [text(swaps(P, ['all from', 'from'], ['old boathouse', 'boathouse']))],
     ghost: '5wdw5wdw',
-    rule: { want: [{ re: /d\d*w|\d+dw/, label: 'dw' }], avoid: { re: /x/, label: 'x, one letter at a time' } },
+    under: '5wdw5w.',
+    rule: { want: [{ re: /d\d*a?[wW]/, label: 'dw' }], avoid: { re: /x/, label: 'x, one letter at a time' } },
   },
   {
     id: 'till',
@@ -478,7 +485,8 @@ export const LEVELS: Level[] = [
     start: at(P, 'forty'),
     targets: [text(swap(P, 'forty fixtures along the', 'thirty fixtures on the'))],
     ghost: 'cwthirty<Esc>2wCon the<Esc>',
-    rule: { want: [{ re: /c[we]/, label: 'cw' }, { re: /C/, label: 'C' }], avoid: { re: /[dxDs]/, label: 'deleting, then inserting' } },
+    under: 'cwthirty<Esc>2wcwon<Esc>',
+    rule: { want: [{ re: /c(?:[weWE]|iw)/, label: 'cw' }, { re: /C|c\$/, label: 'C' }], avoid: { re: /[dxDs]/, label: 'deleting, then inserting' } },
   },
   {
     id: 'replace',
@@ -514,6 +522,7 @@ export const LEVELS: Level[] = [
       ),
     ],
     ghost: 'dd{p2jyy2kp',
+    under: 'dd{p2jyykP',
     rule: { want: [{ re: /dd/, label: 'dd' }, { re: /yy/, label: 'yy' }, { re: /[pP]/, label: 'p or P' }] },
   },
   {
@@ -557,7 +566,7 @@ export const LEVELS: Level[] = [
     start: at(P, 'focused', 1, 2),
     targets: [text(swaps(P, ['back a day', 'a day'], ['focused', 'lit']))],
     ghost: 'ciwlit<Esc>Fkdaw',
-    rule: { want: [{ re: /ciw/, label: 'ciw' }, { re: /daw/, label: 'daw' }], avoid: { re: /[bex]|[cd][we]/, label: 'word motions instead of objects' } },
+    rule: { want: [{ re: /ci[wW]/, label: 'ciw' }, { re: /da[wW]/, label: 'daw' }], avoid: { re: /[bex]|[cd][we]/, label: 'word motions instead of objects' } },
   },
   {
     id: 'quotes',
@@ -572,7 +581,7 @@ export const LEVELS: Level[] = [
     start: at(titled, 'working'),
     targets: [text(swaps(P, ['title: Riverside Lights', 'title: Riverside Lights\nsummary: "Three nights"']))],
     ghost: 'da(xjci"Three nights<Esc>',
-    rule: { want: [{ re: /da\(/, label: 'da(' }, { re: /ci"/, label: 'ci"' }], avoid: { re: /[ft]_/, label: 'finding the bracket by hand' } },
+    rule: { want: [{ re: /da[()b]/, label: 'da(' }, { re: /ci"/, label: 'ci"' }], avoid: { re: /[ft]_/, label: 'finding the bracket by hand' } },
   },
   {
     id: 'match-delete',
@@ -584,7 +593,7 @@ export const LEVELS: Level[] = [
     start: at(titled, ' (working'),
     targets: [text(swap(titled, ' (working title)', ''))],
     ghost: 'd%',
-    rule: { want: [{ re: /d%/, label: 'd%' }], avoid: { re: /[ai]\(|[ft]_|x/, label: 'another way round' } },
+    rule: { want: [{ re: /d%/, label: 'd%' }], avoid: { re: /[ai][()b]|[ft]_|x/, label: 'another way round' } },
   },
   {
     id: 'blocks',
@@ -645,6 +654,7 @@ export const LEVELS: Level[] = [
     start: at(P, 'Nothing'),
     targets: [text(swap(P, 'Nothing was cut, and every', 'Every'))],
     ghost: 'vfecE<Esc>',
+    under: 'cfeE<Esc>',
     rule: { want: [{ re: /v/, label: 'v' }], avoid: { re: /[cd][wft$e]/, label: 'an operator and motion' } },
   },
   {
@@ -657,6 +667,7 @@ export const LEVELS: Level[] = [
     start: at(P, 'Rain'),
     targets: [text(swap(P, P.slice(at(P, 'Rain'), at(P, '- Fixtures')), ''))],
     ghost: 'Vjjd',
+    under: 'dap',
     rule: { want: [{ re: /V/, label: 'V' }], avoid: { re: /dd|d\d*[jk]|d[ai]p/, label: 'another delete' } },
   },
   {
@@ -672,6 +683,7 @@ export const LEVELS: Level[] = [
     start: at(EARLIER, 'Harbour'),
     targets: [text(EARLIER.replace(/^(?=[A-Z])/gm, '- '))],
     ghost: '<C-v>3jI- <Esc>',
+    under: '<C-v>GI- <Esc>',
     rule: { want: [{ re: /<C-v>/, label: 'Ctrl-v' }, { re: /I/, label: 'I' }], avoid: { re: /\./, label: '. on each line' } },
   },
   {
@@ -687,6 +699,7 @@ export const LEVELS: Level[] = [
     start: at(EARLIER, 'Harbour'),
     targets: [text(swaps(EARLIER, ['Night Market, 2023\n', ''], ['Studio Open Day, 2022', 'Studio Open Day, 2022\nHarbour Run, 2024']))],
     ghost: '"ayyjddG"ap',
+    under: 'yyjddG"0p',
     rule: { want: [{ re: /"\{a\}y/, label: '"a then y', in: 'full' }, { re: /"\{a\}[pP]/, label: '"a then p', in: 'full' }] },
   },
   {
@@ -759,6 +772,7 @@ export const LEVELS: Level[] = [
     start: at(EARLIER, 'Harbour'),
     targets: [text(EARLIER.replaceAll('2023', '2024'))],
     ghost: ':%s/2023/2024/g<CR>',
+    under: ':%s/3/4<CR>',
     rule: { want: [{ re: /s\//, label: ':s', in: 'prompt' }], avoid: { re: /<C-a>|r_|[cxR]/, label: 'editing each line' } },
   },
   {
@@ -775,6 +789,7 @@ export const LEVELS: Level[] = [
     start: at(EARLIER, 'Harbour'),
     targets: [text(EARLIER.replace(/^([A-Z].*)$/gm, '- $1.'))],
     ghost: 'qaI- <Esc>A.<Esc>jq3@a',
+    under: '<C-v>GI- <Esc><C-v>G$A.<Esc>',
     rule: { want: [{ re: /q_/, label: 'q to record' }, { re: /@/, label: '@ to play' }], avoid: { re: /\./, label: '. by hand' } },
   },
   {
@@ -793,7 +808,8 @@ export const LEVELS: Level[] = [
     boss: true,
     targets: [text(P)],
     ghost: '3wlxp/old<CR>daw/Sp<CR>dd',
-    rule: { want: [{ re: /xp/, label: 'xp' }, { re: /daw/, label: 'daw' }, { re: /dd/, label: 'dd' }], avoid: { re: /[hl]{2}/, label: 'walking letter by letter' } },
+    under: '3wlxp/ol<CR>dw/S<CR>dd',
+    rule: { want: [{ re: /xp/, label: 'xp' }, { re: /da?[wW]/, label: 'daw' }, { re: /dd/, label: 'dd' }], avoid: { re: /[hl]{2}/, label: 'walking letter by letter' } },
   },
   {
     id: 'jk',
@@ -819,6 +835,7 @@ export const LEVELS: Level[] = [
     start: at(EARLIER, '2024'),
     targets: [text(swap(EARLIER, 'Night Market, 2023', 'Night Market, 2024'))],
     ghost: 'Yjwviwp',
+    under: 'j<C-a>',
     rule: { want: [{ re: /Y/, label: 'Y' }], avoid: { re: /y[$iwe]/, label: 'a longer yank' } },
   },
   {
@@ -877,6 +894,7 @@ export const LEVELS: Level[] = [
     start: tail.length,
     targets: [text(`${tail}![Dusk](/dusk.jpg)`)],
     ghost: 'iimg<Tab>Dusk<Tab>/dusk.jpg<Tab><Esc>',
+    under: 'iimg<Tab>Dusk<Tab>/dusk.jpg<Esc>',
     rule: { want: [{ re: /<Tab>/, label: 'the img snippet', in: 'ins' }] },
   },
   {
@@ -892,6 +910,7 @@ export const LEVELS: Level[] = [
     start: at(P, 'dusk', 1, 3),
     targets: [text(swaps(P, ['dusk.', 'dusk[^1].'], ['boathouse.\n', 'boathouse.\n\n[^1]: Sunset\n']))],
     ghost: 'afn<Tab>Sunset<Tab><Esc>',
+    under: 'afn<Tab>Sunset<Esc>',
     rule: { want: [{ re: /<Tab>/, label: 'the fn snippet', in: 'ins' }] },
   },
   {
@@ -907,6 +926,7 @@ export const LEVELS: Level[] = [
     start: tail.length,
     targets: [text(`${tail}<figure>\n  <img src="/rig.jpg" alt="Rig" />\n  <figcaption>Day two</figcaption>\n</figure>\n`)],
     ghost: 'ifig<Tab>/rig.jpg<Tab>Rig<Tab>Day two<Tab><Esc>',
+    under: 'ifig<Tab>/rig.jpg<Tab>Rig<Tab>Day two<Esc>',
     rule: { want: [{ re: /<Tab>.*<Tab>/, label: 'Tab between fields', in: 'ins' }] },
   },
   {
@@ -927,6 +947,7 @@ export const LEVELS: Level[] = [
       { kind: 'check', label: 'Saved with :w', test: (c) => c.ran.get('write')?.doc === swap(P, 'boathouse.\n\n', 'boathouse.\n\n<!-- more -->\n\n') },
     ],
     ghost: 'omore<Tab>jk:w<CR>',
+    under: 'omore<Tab><Esc>:w<CR>',
     rule: { want: [{ re: /<Tab>/, label: 'the more snippet', in: 'ins' }, { re: /jk$/, label: 'jk', in: 'ins' }] },
   },
 ];

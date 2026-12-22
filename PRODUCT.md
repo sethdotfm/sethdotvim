@@ -20,7 +20,7 @@ A Vim practice game. Each level gives a real Vim editor, a passage of Markdown a
 
 ## Positioning
 
-The editor is the real thing, not a simulation: the same CodeMirror Vim setup, `jk`, `Y`, and Tab snippets as Seth's site editor at sethdotfm's `/editor`, so what is learned transfers keystroke for keystroke. Levels insist on the right tool for the job rather than any path to the goal.
+The editor is the real thing, not a simulation: the same CodeMirror Vim setup, `jk`, `Y`, and Tab snippets as Seth's site editor at sethdotfm's `/editor`, so what is learned transfers keystroke for keystroke. Each level teaches a tool and sets par by it. Using another tool costs a star, unless the clear beats par.
 
 ## Operating Context
 
@@ -46,7 +46,7 @@ Played in short sessions on a laptop keyboard (Mac first, Windows labels too), o
 
 ## Product Principles
 
-- The right tool, not any path: a level is passed with the motion it teaches.
+- Par is the taught way, and beating it is a win: a shorter answer keeps every star, whatever tool it uses.
 - Every key counts and the count is honest.
 - Real editor, real habits: nothing learned here should be untrue in Seth's editor.
 - Short loops: a level fits in under a minute, and retrying is instant.

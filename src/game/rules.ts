@@ -1,5 +1,5 @@
 // The right tool for the job. A stage's rule names the keys its clear must use and the ones that
-// give its lesson away; using the wrong tool still clears, capped at one star.
+// give its lesson away; using the wrong tool costs a star unless the clear beats par.
 
 export type Mode = 'normal' | 'insert' | 'prompt';
 export interface Logged {
