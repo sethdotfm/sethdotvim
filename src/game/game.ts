@@ -794,11 +794,15 @@ export function initGame() {
     if (scene === 'play') view?.focus();
   }
 
-  /** Step the rail's pick, skipping locked stages. */
-  function step(by: number) {
-    const i = Math.min(ALL.length - 1, Math.max(0, pick + by));
+  /** The nearest unlocked stage in a direction, or `from` when there is none. */
+  function seek(from: number, by: 1 | -1) {
+    for (let i = from + by; i >= 0 && i < ALL.length; i += by) if (unlocked(i)) return i;
+    return from;
+  }
+  function step(by: 1 | -1) {
+    const i = seek(pick, by);
     if (i === pick) return;
-    pick = unlocked(i) ? i : by > 0 ? ALL.length - 1 : pick;
+    pick = i;
     sound.key();
     paintList();
   }
@@ -833,7 +837,7 @@ export function initGame() {
       const n = nextOf(level);
       if (n) play(n);
     },
-    KeyK: () => (scene === 'play' ? play(ALL[Math.max(ALL.indexOf(level) - 1, 0)]) : step(-1)),
+    KeyK: () => (scene === 'play' ? play(ALL[seek(ALL.indexOf(level), -1)]) : step(-1)),
     KeyG: showGhost,
     KeyM: toggleMute,
   };
