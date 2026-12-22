@@ -1,4 +1,8 @@
 import { defineConfig } from 'vite';
 
-// CodeMirror and its Vim mode are the game, so one ~800 kB bundle is expected.
-export default defineConfig({ build: { chunkSizeWarningLimit: 1000 } });
+export default defineConfig({
+  // GitHub Pages serves the site from /sethdotvim/, not the domain root.
+  base: './',
+  // CodeMirror and its Vim mode are the game, so one ~800 kB bundle is expected.
+  build: { chunkSizeWarningLimit: 1000 },
+});
