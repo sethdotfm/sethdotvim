@@ -1,4 +1,4 @@
-// The cabinet: attract mode, play and the stage-clear tally. Builds a fresh editor per attempt from the
+// The cabinet: the home screen, play and the stage-clear tally. Builds a fresh editor per attempt from the
 // shared setup, counts keys from Vim's key handler, checks targets and the right-tool rule after each
 // one, and keeps scores in localStorage.
 import { Decoration, EditorView, WidgetType, type DecorationSet } from '@codemirror/view';
@@ -26,15 +26,13 @@ interface VimState {
 }
 type Best = { stars: number; keys: number; ms: number };
 type Saved = { levels: Record<string, Best>; drill: number; muted: boolean };
-type Scene = 'attract' | 'play' | 'clear';
+type Scene = 'home' | 'play' | 'clear';
 
 const STORE = 'sethdotvim';
 const DRILL_ID = 'drill';
 const DRILL_MS = 60_000;
 const MODIFIER = /^<(?:[CAMS]-)*(?:Meta|OS|Super|Hyper|Fn|Control|Shift|Alt)>$/;
 const LABELS: Record<string, string> = { '<Esc>': 'Esc', '<CR>': '↵', '<Tab>': 'Tab', '<S-Tab>': '⇧Tab', '<C-r>': '⌃r', '<C-v>': '⌃v', '<C-a>': '⌃a', '<C-o>': '⌃o', ' ': '␣' };
-// Stages the attract demo plays by itself: no prompts or snippets, which need real key events.
-const DEMOS = ['words', 'find', 'counts', 'objects', 'repeat', 'visual-block', 'change', 'lines', 'WORDs', 'case'];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
 function load(): Saved {
@@ -110,9 +108,13 @@ export function initGame() {
     keysLabel: $('#keys-label'),
     parLabel: $('#par-label'),
     timeLabel: $('#time-label'),
-    attractDemo: $('#attract-demo'),
-    scores: $('#scores'),
-    scoresCols: $('#scores-cols'),
+    homeNum: $('#home-num'),
+    homeName: $('#home-name'),
+    homeGoal: $('#home-goal'),
+    homeParRow: $('#home-par-row'),
+    homePar: $('#home-par'),
+    homeBest: $('#home-best'),
+    homePlay: $<HTMLButtonElement>('#home-play'),
     clear: $('#clear'),
     clearLabel: $('#clear-label'),
     clearKeys: $('#clear-keys'),
@@ -173,12 +175,11 @@ export function initGame() {
   let view: EditorView | null = null;
   let cm: CM | null = null;
   let level: Level = LEVELS[0];
-  let scene: Scene = 'attract';
-  let demo = false;
+  let scene: Scene = 'home';
   let pick = 0;
   let run = fresh();
   let timer: ReturnType<typeof setInterval> | undefined;
-  /** Bumps on every scene change, so a running demo or tally stops at its next step. */
+  /** Bumps on every scene change, so a running tally stops at its next step. */
   let epoch = 0;
 
   function fresh() {
@@ -275,7 +276,7 @@ export function initGame() {
       run.step++;
     }
     if (run.step > before && run.step < level.targets.length) {
-      if (!demo) sound.target();
+      sound.target();
       burst(c.cursor);
     }
     paintGoal();
@@ -283,7 +284,7 @@ export function initGame() {
   }
 
   function countKey(key: string, mode: Mode) {
-    if (run.done || demo || MODIFIER.test(key)) return;
+    if (run.done || MODIFIER.test(key)) return;
     run.log.push({ key: norm(key), mode });
     sound.key(mode === 'insert');
     if (!run.started) {
@@ -418,8 +419,8 @@ export function initGame() {
   /** Start a stage for real. */
   function play(l: Level) {
     epoch++;
-    demo = false;
     setScene('play');
+    showPane('play');
     build(l);
     pick = ALL.indexOf(l);
     history.replaceState(null, '', `#${l.id}`);
@@ -430,77 +431,8 @@ export function initGame() {
   function setScene(s: Scene) {
     scene = s;
     els.body.dataset.scene = s;
-    if (s !== 'attract') showScores(false);
     els.clear.hidden = s !== 'clear';
     if (s !== 'play') view?.contentDOM.blur();
-  }
-
-  // Attract mode: the cabinet plays a stage's ghost by itself until someone presses a key.
-  async function attract() {
-    const mine = ++epoch;
-    setScene('attract');
-    const pool = DEMOS.map((id) => LEVELS.find((l) => l.id === id)).filter((l): l is Level => Boolean(l));
-    let i = Math.floor(Math.random() * pool.length);
-    while (mine === epoch) {
-      if (i % 2 === 1) {
-        showScores(true);
-        await wait(6500);
-        showScores(false);
-        if (mine !== epoch) return;
-      }
-      const l = pool[i++ % pool.length];
-      build(l);
-      demo = true;
-      paintList();
-      els.attractDemo.textContent = `Demo · ${stageNum(l)} ${l.title}`;
-      await wait(1100);
-      for (const k of ghostKeys(l.ghost)) {
-        if (mine !== epoch) return;
-        feed(k);
-        await wait(/^[a-z ]$/i.test(k) ? 200 : 340);
-      }
-      await wait(2000);
-    }
-  }
-  /** The attract cycle's high-score page: best keys against par for every stage, honest when empty. */
-  function showScores(on: boolean) {
-    els.scores.hidden = !on;
-    els.body.dataset.scores = String(on);
-    if (!on) return;
-    els.attractDemo.textContent = 'Best scores';
-    els.scoresCols.replaceChildren(
-      ...chapters.map((c) => {
-        const col = document.createElement('section');
-        col.innerHTML = '<h3></h3><ol></ol>';
-        col.querySelector('h3')!.textContent = c;
-        col.querySelector('ol')!.append(
-          ...LEVELS.filter((l) => l.section === c).map((l) => {
-            const best = saved.levels[l.id];
-            const li = document.createElement('li');
-            li.dataset.done = String(Boolean(best));
-            li.innerHTML = '<span class="s-num"></span><span class="s-title"></span><span class="s-keys"></span><span class="s-stars stars"></span>';
-            li.querySelector('.s-num')!.textContent = stageNum(l);
-            li.querySelector('.s-title')!.textContent = l.title;
-            const p = ghostKeys(l.ghost).length;
-            li.querySelector('.s-keys')!.textContent = best ? `${best.keys}/${p}` : `–/${p}`;
-            li.querySelector('.s-stars')!.innerHTML = best ? stars(best.stars) : '';
-            return li;
-          }),
-        );
-        return col;
-      }),
-    );
-  }
-
-  /** One ghost key into Vim without a key event: text goes straight in while inserting. */
-  function feed(k: string) {
-    if (!cm || !view) return;
-    // The demo's keys roll up in the HUD, as a cabinet shows its attract play.
-    run.log.push({ key: k, mode: vimState()?.insertMode ? 'insert' : 'normal' });
-    paintScore();
-    if (vimState()?.insertMode && [...k].length === 1) view.dispatch(view.state.replaceSelection(k));
-    else (Vim as unknown as { handleKey(cm: CM, key: string, origin: string): void }).handleKey(cm, k === ' ' ? '<Space>' : k, 'user');
-    schedule();
   }
 
   function finish() {
@@ -508,7 +440,6 @@ export function initGame() {
     run.ended = Date.now();
     clearInterval(timer);
     view?.dispatch({ effects: setSpot.of(null) });
-    if (demo) return;
     const n = run.log.length;
     const ms = run.ended - (run.started || run.ended);
     const skipped = missing(level.rule, sequence(run.log));
@@ -674,7 +605,7 @@ export function initGame() {
       const b = document.createElement('button');
       b.type = 'button';
       b.disabled = !open;
-      b.setAttribute('aria-current', String(l.id === level.id && scene !== 'attract'));
+      b.setAttribute('aria-current', String(l.id === level.id && scene !== 'home'));
       b.classList.toggle('is-picked', i === pick && scene !== 'play');
       b.dataset.state = best ? 'done' : i === front || isDrill(l) ? 'lit' : open ? 'open' : 'dark';
       if (l.boss) b.dataset.boss = 'true';
@@ -690,7 +621,19 @@ export function initGame() {
       items.push(li);
     });
     els.stages.replaceChildren(...items);
+    if (scene === 'home') paintHome();
     els.stages.querySelector(scene === 'play' ? '[aria-current="true"]' : '.is-picked')?.scrollIntoView({ block: 'nearest' });
+  }
+
+  function paintHome() {
+    const l = ALL[pick];
+    const best = saved.levels[l.id];
+    els.homeNum.textContent = stageNum(l);
+    els.homeName.textContent = l.title;
+    els.homeGoal.textContent = l.goal;
+    els.homeParRow.hidden = isDrill(l);
+    els.homePar.textContent = String(ghostKeys(l.ghost).length);
+    els.homeBest.textContent = isDrill(l) ? (saved.drill ? `${saved.drill} spots` : '–') : best ? String(best.keys) : '–';
   }
 
   function paintGoal() {
@@ -821,8 +764,7 @@ export function initGame() {
     return i < ALL.length && unlocked(i) ? ALL[i] : null;
   };
 
-  // Phones have no key to press: a tap on the band starts too.
-  document.querySelector('#attract')?.addEventListener('click', () => play(ALL[pick]));
+  els.homePlay.addEventListener('click', () => play(ALL[pick]));
   els.retry.addEventListener('click', () => play(level));
   els.ghostBtn.addEventListener('click', showGhost);
   els.mute.addEventListener('click', toggleMute);
@@ -837,8 +779,11 @@ export function initGame() {
   // Alt (Option) plus a physical key works anywhere, as in the site editor. Between stages the
   // cabinet owns the keyboard: j and k pick, Enter plays.
   const alts: Record<string, () => void> = {
-    KeyR: () => play(level),
+    KeyR: () => {
+      if (scene !== 'home') play(level);
+    },
     KeyN: () => {
+      if (scene === 'home') return;
       const n = nextOf(level);
       if (n) play(n);
     },
@@ -868,6 +813,7 @@ export function initGame() {
       }
       if (scene === 'play' || e.metaKey || e.ctrlKey || ['Shift', 'Control', 'Alt', 'Meta', 'CapsLock', 'Tab'].includes(e.key)) return;
       if (e.key === 'Enter' && document.activeElement?.closest('button, a')) return;
+      if (scene === 'home' && !['j', 'k', 'ArrowDown', 'ArrowUp', 'Enter'].includes(e.key)) return;
       stop();
       if (e.key === 'j' || e.key === 'ArrowDown') return step(1);
       if (e.key === 'k' || e.key === 'ArrowUp') return step(-1);
@@ -887,10 +833,13 @@ export function initGame() {
   );
 
   // Narrow windows show one pane at a time.
+  function showPane(pane: string) {
+    els.body.dataset.pane = pane;
+    for (const o of document.querySelectorAll<HTMLElement>('.tabs button')) o.setAttribute('aria-current', String(o.dataset.pane === pane));
+  }
   for (const b of document.querySelectorAll<HTMLButtonElement>('.tabs button')) {
     b.addEventListener('click', () => {
-      els.body.dataset.pane = b.dataset.pane ?? 'play';
-      for (const o of document.querySelectorAll<HTMLElement>('.tabs button')) o.setAttribute('aria-current', String(o === b));
+      showPane(b.dataset.pane ?? 'play');
       if (b.dataset.pane === 'play')
         requestAnimationFrame(() => {
           view?.requestMeasure();
@@ -913,7 +862,7 @@ export function initGame() {
   const linked = fromHash();
   pick = linked ? ALL.indexOf(linked) : Math.max(0, frontier());
   if (linked) play(linked);
-  else void attract();
+  else paintList();
 
   // For the replay tests: the rule verdict of the attempt in play.
   return { verdict: () => ({ wrong: run.wrong, missing: missing(level.rule, sequence(run.log)), keys: keys() }) };

@@ -29,7 +29,7 @@ npm run dev
 
 - `src/game/levels.ts`: the curriculum.
 - `src/game/rules.ts`: the right-tool checks.
-- `src/game/game.ts`: the attract, play and clear scenes.
+- `src/game/game.ts`: the home, play and clear scenes.
 - `src/game/sound.ts`: synthesised sound with Web Audio; there are no audio files.
 - `src/editor/`: the editor setup, shared in spirit with seth.fm's.
 - `src/styles/`: tokens and the cabinet.
