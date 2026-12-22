@@ -525,9 +525,12 @@ export function initGame() {
   }
 
   function clearNote(n: number, p: number) {
+    if (run.wrong && n >= p) {
+      const cost = starsFor(n, p, run.ghost, false) > starsFor(n, p, run.ghost, true);
+      return `Wrong tool: ${run.wrong}.${cost ? ' It cost a star.' : ''}`;
+    }
     if (run.ghost) return 'The ghost was showing: two stars at most.';
     if (n < p) return run.wrong ? 'Not the way this stage teaches, but you beat the ghost.' : 'You beat the ghost.';
-    if (run.wrong) return `Wrong tool: ${run.wrong}. ${starsFor(n, p, false, false) > 1 ? 'It cost a star.' : ''}`.trim();
     return n === p && level.under ? 'There’s a way to beat par here.' : '';
   }
 

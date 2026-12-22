@@ -14,7 +14,7 @@ npm run dev
 
 ## How it plays
 
-- **Stages.** There are 50 stages in three chapters: Motions, Edits, and The editor (seth.fm's own `jk`, `Y`, `:w` and Tab snippets). Each chapter ends on a boss stage. Clearing a stage unlocks the next, and there is a one-minute quick-fire drill.
+- **Stages.** There are 53 stages in three chapters: Motions, Edits, and The editor (seth.fm's own `jk`, `Y`, `:w` and Tab snippets). Each chapter ends on a boss stage. Clearing a stage unlocks the next, and there is a one-minute quick-fire drill.
 - **Par.** Each stage's ghost is the way the stage teaches. Its length is par, and many stages have a shorter way to find.
   - Three stars for at or under par, two for a little over, one for finishing.
   - Showing the ghost (⌥G) caps the stage at two stars.

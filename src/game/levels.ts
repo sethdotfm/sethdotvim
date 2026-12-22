@@ -288,7 +288,7 @@ export const LEVELS: Level[] = [
     start: at(P, 'rig in'),
     targets: [cursor(at(P, 'rig.'), 'The next “rig”'), cursor(at(P, 'rig in'), 'Back to this one')],
     ghost: '*#',
-    rule: { want: [{ re: /\*/, label: '*' }, { re: /#/, label: '#' }], avoid: { re: /[/?nN]/, label: 'typing the search' } },
+    rule: { want: [{ re: /\*/, label: '*' }, { re: /#/, label: '#' }], avoid: { re: /[/?]/, label: 'typing the search' } },
   },
   {
     id: 'marks',
