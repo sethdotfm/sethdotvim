@@ -8,7 +8,7 @@
     <title>sethdotvim</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
-  <body class="cab" data-scene="attract" data-pane="play">
+  <body class="cab" data-scene="home" data-pane="play">
     <header class="marquee">
       <h1 class="wordmark">seth<span>dot</span>vim</h1>
       <p class="marquee-stage" id="marquee-stage"></p>
@@ -29,6 +29,19 @@
     </nav>
 
     <main class="screen" aria-label="Stage">
+      <section class="home">
+        <h2 class="home-title">Vim practice in a real editor</h2>
+        <p class="home-how">Each stage gives you a goal. Reach it at par or in fewer keys to earn all three stars.</p>
+        <div class="home-pick" aria-live="polite">
+          <h3 class="home-stage"><span class="hud-num" id="home-num"></span> <span class="home-name" id="home-name"></span></h3>
+          <p class="home-goal" id="home-goal"></p>
+          <dl class="home-score">
+            <div id="home-par-row"><dt>Par</dt><dd id="home-par"></dd></div>
+            <div><dt>Your best</dt><dd id="home-best"></dd></div>
+          </dl>
+        </div>
+        <p class="home-start"><button type="button" class="btn home-play" id="home-play">Play</button><span class="home-keys"><kbd>↵</kbd> play · <kbd>j</kbd> <kbd>k</kbd> pick a stage</span></p>
+      </section>
       <div class="hud">
         <h2 class="hud-stage"><span class="hud-num" id="hud-num"></span> <span class="hud-title" id="hud-title"></span></h2>
         <dl class="hud-score">
@@ -41,14 +54,6 @@
       <div class="cabinet">
         <div id="source" class="editor"></div>
         <div class="fx" id="fx" aria-hidden="true"></div>
-        <div class="attract" id="attract" aria-live="polite">
-          <p class="attract-demo" id="attract-demo"></p>
-          <p class="attract-press"><span class="for-keys">Press any key</span><span class="for-touch">Tap to start</span></p>
-        </div>
-        <section class="scores" id="scores" aria-label="Best scores" hidden>
-          <h2 class="scores-title">Best scores</h2>
-          <div class="scores-cols" id="scores-cols"></div>
-        </section>
         <section class="clear" id="clear" aria-live="polite" hidden>
           <p class="clear-keys" aria-label="Keys"><span class="roll" id="clear-keys">0</span></p>
           <div class="clear-card">

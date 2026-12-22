@@ -1,6 +1,6 @@
 ---
 name: sethdotvim
-description: A Vim practice game run like an arcade cabinet's attract mode and high-score table, in seth.fm's paper, ink and forest.
+description: A Vim practice game run like an arcade cabinet's stage select and high-score table, in seth.fm's paper, ink and forest.
 colors:
   paper: "oklch(0.958 0.004 125)"
   ink: "oklch(0.235 0.008 155)"
@@ -151,9 +151,9 @@ components:
 
 ## Overview
 
-**Creative North Star: "The Attract-Mode Cabinet"**
+**Creative North Star: "The Quiet Cabinet"**
 
-sethdotvim is an arcade cabinet that is already playing itself when you walk up: a demo stage types its own ghost in the real editor, a band asks for any key, and the high-score table cycles in between. It is dressed not in neon but in seth.fm's materials: paper or night-ink ground, ink type, hairline rules and one forest green. The cabinet's grammar (marquee, HUD, attract loop, tally, score pages) supplies the play; the sibling site's restraint keeps it chill and grown-up.
+sethdotvim is an arcade cabinet waiting at its stage select: a still home page says what the game is and shows the picked stage, and nothing moves until you play. It is dressed not in neon but in seth.fm's materials: paper or night-ink ground, ink type, hairline rules and one forest green. The cabinet's grammar (marquee, stage select, HUD, tally) supplies the play; the sibling site's restraint keeps it chill and grown-up.
 
 Serif numerals carry everything that scores. Small tracked caps in Hanken Grotesk label things the way a cabinet's marquee legends do. Monospace lives only in the editor and on keys. State is light: the next stage is lit, locked stages sit dark, and forest appears only where something is live, lit, earned or in focus. One authored moment per clear, a forest drench with a cropped oversized count, is where the system gets loud; everywhere else it stays quiet.
 
@@ -175,7 +175,7 @@ A near-neutral paper and ink pair with one forest green, three signal hues used 
 - **Drench** (oklch(0.385 0.062 155); night oklch(0.34 0.05 155)): the stage-clear field, deep forest in both schemes so the clear screen is the same event day or night. Text on it is **On-forest** (oklch(0.958 0.004 125); night oklch(0.95 0.006 125)), with its hairlines and dim states mixed from on-forest at 22 to 45%.
 
 ### Neutral
-- **Paper** (oklch(0.958 0.004 125); night oklch(0.185 0.006 155)): the ground of every pane, the editor and the attract band.
+- **Paper** (oklch(0.958 0.004 125); night oklch(0.185 0.006 155)): the ground of every pane, the editor and the home page.
 - **Ink** (oklch(0.235 0.008 155); night oklch(0.93 0.004 125)): type, earned stars, the HUD's KEYS count.
 - **Stone** (oklch(0.5 0.012 150); night oklch(0.7 0.01 150)): labels, PAR and TIME, stage codes, hints, gutter numbers, Markdown syntax marks. Locked stages mix stone 55% into paper.
 - **Rule** (oklch(0.86 0.006 140); night oklch(0.33 0.008 150)): every hairline, key-cap and button border, and the scrollbar.
@@ -198,13 +198,13 @@ A near-neutral paper and ink pair with one forest green, three signal hues used 
 
 ### Hierarchy
 - **Tally** (300, clamp(14rem, 62vh, 40rem), line-height 0.74, -0.05em): the clear screen's key count, one per clear, cropped by the field's floor. Drops to clamp(9rem, 38vh, 18rem) on narrow windows.
-- **Headline** (500 italic, 2.25rem, line-height 1.05 to 1.1): "Stage clear", "Boss down", "Best scores". Italic serif is the headline voice; the attract band's "Press any key" uses it at 2rem, regular weight.
-- **Score** (400, 2.25rem, line-height 1): HUD figures (KEYS, PAR); TIME steps down to 1.5rem. Split times and score-table counts use the same serif tabular figures at body sizes.
+- **Headline** (500 italic, 2.25rem, line-height 1.05 to 1.1): "Stage clear", "Boss down". Italic serif is the headline voice; the home page's headline uses it at clamp(2.25rem, 4.5vw, 3.5rem).
+- **Score** (400, 2.25rem, line-height 1): HUD figures (KEYS, PAR); TIME steps down to 1.5rem. Split times use the same serif tabular figures at body sizes.
 - **Title** (500, 1.875rem, opsz 48): the current stage's name in the HUD, led by its stage code as an inline tabular prefix in body sans and stone. Boss stages set their title in italic.
 - **Wordmark** (600, 1.375rem, opsz 60, -0.01em): "seth**dot**vim" in the marquee, "dot" in forest.
 - **Goal** (400, 1rem, line-height 1.5, opsz 18): the one-line goal in the brief.
 - **Body** (400, 0.875rem, line-height 1.5): UI text and stage rows; **Small** (0.8125rem) for the brief, chips and buttons; 0.75rem for stage codes, best counts and key hints.
-- **Label** (600, 0.6875rem, 0.12em tracking, uppercase, stone): legends for data and sections only: HUD figure names (KEYS, PAR, TIME, STARS), chapter names in the rail and score table, brief section headings, the marquee's stage line.
+- **Label** (600, 0.6875rem, 0.12em tracking, uppercase, stone): legends for data and sections only: HUD figure names (KEYS, PAR, TIME, STARS), chapter names in the rail, brief section headings, the marquee's stage line.
 
 ### Named Rules
 **The Scoring Serif Rule.** Any number that scores (keys, par, time, splits, the tally) is Source Serif with tabular lining figures. Counts that change roll in by digit (a 150ms rise, 90ms in the tally), never jump-cut.
@@ -213,7 +213,7 @@ A near-neutral paper and ink pair with one forest green, three signal hues used 
 
 ## Layout
 
-A full-viewport cabinet that never scrolls as a page (`position: fixed; inset: 0`). Desktop is a three-column grid under a marquee: the stage rail (17rem), the screen (fluid), the brief (20rem). The screen stacks the HUD strip over the editor, which fills the rest; the attract band, score pages and clear screen all overlay the editor inside the same frame.
+A full-viewport cabinet that never scrolls as a page (`position: fixed; inset: 0`). Desktop is a three-column grid under a marquee: the stage rail (17rem), the screen (fluid), the brief (20rem). The screen stacks the HUD strip over the editor, which fills the rest; the clear screen overlays the editor inside the same frame. At home there is no HUD, editor or brief, and the page spans the screen and brief columns.
 
 Below 960px it becomes one pane at a time (rail, play or brief) picked by a tab bar under the marquee; the HUD wraps, figures drop to 1.75rem and the clear screen stacks its card above the numeral.
 
@@ -221,7 +221,7 @@ Spacing is a soft rhythm rather than a strict scale: 1.25rem side gutter for the
 
 ## Elevation & Depth
 
-Flat. No `box-shadow` anywhere. Depth comes from hairline rules (1px rule color) between regions, 4 to 9% ink or forest tints for hover and current states, and z-order for the screen's overlays (scores at 250, the attract band and clear screen at 300). During attract the rail and brief fade to 32% so the cabinet screen owns the room.
+Flat. No `box-shadow` anywhere. Depth comes from hairline rules (1px rule color) between regions, 4 to 9% ink or forest tints for hover and current states, and z-order for the clear screen over the editor (300).
 
 ### Named Rules
 **The Hairline Rule.** Regions are divided by 1px rules, never by boxes or shadows. If two areas need separating, add a rule or a tint, not a container.
@@ -235,6 +235,7 @@ Square by default: panes, rows, the HUD and the clear screen have no radius. Rou
 ### Buttons
 Quiet pills that step forward on hover.
 - **Button** (`.btn`): 1px rule border, pill radius, no fill, small type, 0.3rem 0.85rem. Hover darkens the border to ink; disabled turns stone.
+- **Play button** (`.home-play`): the one filled button, drench with on-forest text, on the home page only.
 - **Quiet button** (`.btn.quiet`): transparent border, stone text, for the destructive "Clear progress".
 - **Icon button** (`.icon-btn`): a 2rem circle, stone, transparent border; hover goes ink with a rule border. Holds a 1.15rem stroked SVG (1.4 stroke).
 - Focus everywhere is a 1.5px forest outline at 2px offset.
@@ -251,8 +252,8 @@ The screen's header strip: stage code and serif title on the left, a definition 
 ### Brief
 Hairline-divided sections (Goal, The right tool, Buffer to goal, Ghost, Keys), each under a label heading. Targets are a list with ring dots: current fills note, done fills forest and strikes through in stone. Wanted tools are pill chips that turn forest once used. The wrong-tool message is a full alert tint; the general message takes a caution tint when cautionary. The diff runs edge to edge with forest additions and alert deletions.
 
-### Attract band and score pages
-The attract band sits across the editor's floor on paper behind a hairline, with a stone demo caption on the left and "Press any key" in 2rem italic serif breathing (2.4s) on the right ("Tap to start" on coarse pointers). The score pages fill the screen with "Best scores" in headline italic and one flowing multi-column table (13rem columns) where chapters run on from column to column, rows divided by hairlines, each best shown as keys/par in serif figures.
+### Home
+A still page beside the stage rail. An italic serif headline and one line of rules, then behind a hairline the picked stage: code, serif title, goal, and par and your best as score figures (the drill shows only its best). A filled Play button and key hints close it. `j` and `k` change the stage shown and only Enter or Play starts it. The goal reserves its height so Play doesn't move between stages. On phones it is the Play tab, and the Brief tab stays hidden until a stage starts.
 
 ### Stage clear (signature)
 Forest floods up from the floor (420ms clip-path wipe). One oversized serif count, cropped by the floor, owns the field and rolls up against par with a tick per step; beside it a card behind an on-forest hairline stacks the italic headline, the verdict line ("12 keys, 2 under par 14"), stars stamping in with rising bells, a "New best" line, the wrong-tool or ghost note, split times per target in tabular serif, and the key hints. A chapter's last boss adds slowly turning hairline rays behind the count. Reduced motion shows final states.
@@ -279,6 +280,7 @@ Every sound is synthesized and quiet: a dry wandering tick per key, a rising fif
 - **Don't** add shadows, cards or boxed panels; the system is flat.
 - **Don't** use colored side stripes for signals or states.
 - **Don't** put an eyebrow or kicker above a headline; tracked caps label data and sections only.
+- **Don't** show the editor or HUD outside a stage, or play a stage by itself: it reads as a game already in progress.
 - **Don't** use glyph or emoji icons, or icon-font packages.
 - **Don't** use monospace outside the editor, the diff, the key list and key caps.
 - **Don't** add a second authored moment to the clear, or any loud motion outside it.
