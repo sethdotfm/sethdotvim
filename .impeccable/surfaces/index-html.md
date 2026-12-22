@@ -27,4 +27,4 @@ FINISH: "unreviewed and undocumented is unfinished; this build ends with the fin
 
 ## Open decisions
 
-- Hosting: static build; GitHub Pages, at https://sethdotfm.github.io/sethdotvim/.
+- Hosting: static build; GitHub Pages, at https://vim.seth.fm/.
